@@ -1,0 +1,21 @@
+{
+  "experiment_packages": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.3",
+    "numpy": "2.2.6",
+    "scipy": "1.15.2",
+    "huggingface-hub": "0.36.2",
+    "safetensors": "0.8.0"
+  },
+  "experiment_versions_source": "Saved Stage 5 run records",
+  "packaging_python": "3.10.20 | packaged by conda-forge | (main, Jun 11 2026, 03:31:56) [GCC 14.3.0]",
+  "packaging_interpreter": "/home/ec2-user/anaconda3/envs/pytorch/bin/python",
+  "packaging_packages": {
+    "torch": "2.10.0+cu128",
+    "transformers": null,
+    "numpy": "2.2.6",
+    "scipy": "1.15.2",
+    "huggingface-hub": null,
+    "safetensors": null
+  }
+}
