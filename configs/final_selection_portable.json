@@ -1,0 +1,75 @@
+{
+  "student_id": "2026952795",
+  "seed": 42,
+  "public_kaggle_recall_at_10": 0.71517,
+  "validation_recall_at_10": 0.6945,
+  "pretrained_model_id": "facebook/contriever-msmarco",
+  "pretrained_revision": "abe8c1493371369031bcb1e02acb754cf4e162fa",
+  "pretrained_similarity": "cosine",
+  "stage3_similarity": "dot",
+  "category_similarity": "cosine",
+  "stage3_hybrid": {
+    "dense_weight": 0.75,
+    "rrf_constant": 10
+  },
+  "stage4_fusion": {
+    "constant": 10,
+    "weights_bm25_pretrained_finetuned": [
+      0.2,
+      0.2,
+      0.6
+    ],
+    "recall_at_10": 0.614
+  },
+  "stage4_cross_encoder_weight": 0.5,
+  "stage5_selection": {
+    "category_tag": "epoch_02_step_003000",
+    "new_dense_weight": 0.5,
+    "depth": 100,
+    "cross_encoder_weight": 0.25,
+    "weights": [
+      0.1,
+      0.1,
+      0.3,
+      0.5
+    ],
+    "rrf_constant": 10,
+    "validation": {
+      "recall_at_10": 0.6945,
+      "candidate_coverage": 0.9465
+    },
+    "mean_pool_size": 100.0,
+    "mean_pairs_not_in_stage4_cache": 27.41
+  },
+  "submitted_csv_sha256": "c01b8cab20eef7ffc1e29cbafc20cbcd1beed0ede95cf49a878a824515050a5d",
+  "data_sha256": {
+    "catalog.json": "8862de3da0ad211eae04beff4dfeecabbc4ba68a346e014b63670bb9362f440d",
+    "train_gold.json": "8802f520f524f430ab796fc15ab14bb6acc6f6d0c414573faf5258798df4c80c",
+    "test_queries.json": "3f175c4a9517df20b15547b04f5ac556ccee56c51862d0ebc0705477429d87a8",
+    "category_taxonomy.txt": "aeb6d7ed977ca6dc7525460e7ba9a5187d1c74f2b6ad0e201bfcbf5cc9db872f"
+  },
+  "artifact_sha256": {
+    "stage3_encoder/config.json": "ea9088534e1c6a6e788fddc77d6f5504e94ab61ae9aa8f72242448ebd676d93c",
+    "stage3_encoder/model.safetensors": "f069d63d8b0141a73debe159b52feee43df8d2069a8f941c5cb7f394f42d30fc",
+    "stage3_encoder/selection.json": "64a9d69fd2d376890bd247218f426bdec4b52146a2cb2324d996fc0d6525cf36",
+    "stage3_encoder/special_tokens_map.json": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a",
+    "stage3_encoder/tokenizer.json": "593bddf39f567e7ea8a188efb6f73dcaada642b5d5356cda83c6ab465ef380a3",
+    "stage3_encoder/tokenizer_config.json": "1f92c93d2e31974acffab86d48e80a9357acb18c68346c5472ef1d12c72d5d77",
+    "stage3_encoder/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+    "cross_encoder/config.json": "655d6f419b2864e4bc71f5e10a5a435503e29fbc1fb02ef7fec4537a21cc353b",
+    "cross_encoder/model.safetensors": "c2210d8df814ac69a0dadaad8d145d61800cc432c08dac43277b970d52aa3700",
+    "cross_encoder/selection.json": "46de57787e613d59f991e2743e506f8fecb7ef1cc3a54496c1a9c2dc0adaa9ed",
+    "cross_encoder/special_tokens_map.json": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a",
+    "cross_encoder/tokenizer.json": "fa06adf10b0288c8416f63a3dc60480b8f3dd8820212397db6713cdc97f6ae43",
+    "cross_encoder/tokenizer_config.json": "7b082b48a08a0b5c5939d99472e33addce3d96202155e33f7928cecd171186a0",
+    "cross_encoder/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+    "category_encoder/config.json": "ea9088534e1c6a6e788fddc77d6f5504e94ab61ae9aa8f72242448ebd676d93c",
+    "category_encoder/model.safetensors": "e7309d111190836545e6bc49c756b3c5174d3edb48de31c80ee916cdfb12ec09",
+    "category_encoder/special_tokens_map.json": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a",
+    "category_encoder/tokenizer.json": "593bddf39f567e7ea8a188efb6f73dcaada642b5d5356cda83c6ab465ef380a3",
+    "category_encoder/tokenizer_config.json": "7da3f361a0b844d72acc11aaea1b194fe841f177ebdc9d63fa62bdcbeba52fef",
+    "category_encoder/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+    "category_head.pt": "ae1243186801908cbf6c3bbc602ba158a2ef32ee502374cecb5fc463a066060f",
+    "category_labels.json": "7a4a6986ef2aee67f853068f8cb1f59bf666429feeaea14331b45c07bc1c1045"
+  }
+}
