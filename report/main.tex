@@ -1,0 +1,165 @@
+% I compile this file in Overleaf with the ACM Small class.
+\documentclass[acmsmall,screen,nonacm]{acmart}
+\settopmatter{printacmref=false,printfolios=true}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\title[Review-to-Product Retrieval]{Matching Reviews to Products with Hybrid Retrieval, Reranking and Category-Assisted Training}
+\author{Lin Myat}
+\authornote{Student ID: 2026952795. DATA304, Fall 2026.}
+\email{linmyat9@gmail.com}
+\renewcommand{\shortauthors}{Lin Myat}
+\begin{document}
+\begin{abstract}
+I restore missing links between groups of five reviews and a catalog of 50,000 products. I develop the solution through five stages: BM25, pretrained dense retrieval, fine-tuned dense retrieval, cross-encoder reranking, and category-assisted retrieval. I use these stages to test whether exact wording, semantic similarity, task-specific training and joint review--product scoring provide complementary evidence. My final system combines four retrieval rankings, reranks 100 candidates, and blends the retrieval and cross-encoder ranks. It achieves public Kaggle Recall@10 of 0.71517, compared with 0.34525 for BM25. On my fixed validation split, Recall@10 improves from 0.6685 for Stage 4 to 0.6945 for Stage 5. I explain my design decisions, report the trials that informed the final configuration, and examine a successful match and a ranking failure.
+\end{abstract}
+\keywords{product retrieval, hybrid search, learning to rank, cross-encoder, category supervision}
+\maketitle
+
+\section{Problem and Experimental Setup}
+I treat the five reviews in each instance as one query and each product's metadata as a document. The release contains 50,000 catalog products, 20,000 labeled review groups, 19,858 test groups and 500 category paths. Each query has one correct product. My goal is therefore exact product identification, rather than simply finding a similar item or predicting its category.
+
+I evaluate Recall@10: the fraction of queries whose correct product appears anywhere in the ten returned IDs. Moving a product from rank two to rank one does not improve this metric; moving the correct product from rank twenty into the top ten does. This distinction guides my candidate-pool and reranking experiments.
+
+I keep a seed-42 split of 18,000 training and 2,000 validation queries. The labeled training products are disjoint from the labeled validation products, while all 50,000 catalog documents remain searchable. I use validation labels to compare settings and checkpoints, without using those queries for gradient updates or training-negative mining. I report public Kaggle scores separately from validation results. I do not have private-leaderboard scores.
+
+\section{How I Developed the Solution}
+I start with simple retrieval baselines so that I can measure whether each additional component is useful. Figure~\ref{fig:pipeline} shows the final Stage 5 configuration. The retrievers search independently in parallel; BM25 does not first remove products before dense retrieval searches them.
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=\linewidth]{framework.pdf}
+ \caption{My final pipeline. Four retrievers independently search the entire catalog. I combine their top-100 lists with weighted rank fusion and select 100 candidates, preserving the previous system's top ten. My fixed, project-trained cross-encoder scores these candidates. I combine its rank with the retrieval rank to return ten distinct IDs. Category prediction is an auxiliary training task, not an inference-time category filter.}
+ \label{fig:pipeline}
+\end{figure}
+
+\subsection{Stage 1: Establishing a BM25 Baseline}
+I first implement BM25~\cite{bm25} to measure how far direct keyword matching can go. Product names, brands and distinctive phrases can identify an item even when a larger model has not learned the task. I concatenate all five review texts and build each catalog document from its title, store, features and description.
+
+I remove HTML, decode entities, lowercase text, keep alphanumeric tokens and remove a fixed stopword list, without stemming. I count each distinct processed query term once so repeated ordinary words in long reviews do not dominate. I use BM25 settings \texttt{k1=1.2} and \texttt{b=0.75}, with positive smoothed inverse document frequency and deterministic ties by catalog row. I score the full catalog and retain the top 100. This provides both a reproducible baseline and useful lexical candidates for later stages.
+
+\subsection{Stage 2: Adding Pretrained Semantic Retrieval}
+I next use \texttt{facebook/contriever-msmarco}, a Contriever checkpoint adapted to MS MARCO retrieval~\cite{contriever,contrievercode}. My reason is that customers can describe how they use a product without repeating the catalog's exact words. Dense representations can connect these descriptions with related metadata.
+
+I use a shared encoder for reviews and products. I average the non-padding token representations to obtain one vector per input. I include nonempty metadata fields in the order title, store, features and description, with field labels, and limit documents to 384 tokens. Within a 512-token query limit, I give each of the five reviews approximately 101 tokens. This prevents the first long review from filling the entire input. I use review text rather than ratings, timestamps, helpfulness or purchase-verification flags.
+
+I cache the catalog vectors and perform exact GPU search across all 50,000 products. I compare cosine and dot-product similarity on validation, retaining the better Recall@10 choice. I also combine BM25 and dense rankings with weighted reciprocal-rank fusion~\cite{rrf}. This gives higher-ranked products more weight without directly averaging incompatible raw similarity scores. A product missing from one retriever's top-100 list receives no contribution from that list. I test fusion constants 10 and 60 and dense weights 0.25, 0.50 and 0.75.
+
+\subsection{Stage 3: Teaching the Retriever My Matching Task}
+The pretrained model understands general retrieval, but it has not learned this project's review-to-product relationship. I therefore continue training all its encoder parameters on the 18,000 labeled pairs. I use contrastive learning with softmax cross-entropy: the correct product should score above competing products for the same query.
+
+My candidates include the correct product, other queries' positive products in the batch, and one mined hard negative per query. I alternate between BM25 and frozen-dense negative pools and sample from their top 20 incorrect candidates. These are more informative than only using unrelated random products, because they resemble plausible answers. I deduplicate documents within a batch and maintain the correct target position. I also shuffle review order deterministically between epochs while retaining the budget for every review.
+
+I train for two epochs with AdamW, batch size 16, learning rate 0.00002, weight decay 0.01, temperature 0.05, 10\% warmup, linear learning-rate decay and gradient clipping at 1.0. I use BF16 and gradient checkpointing to control GPU memory. I evaluate both epochs against the full catalog and select epoch 2. Dot product is selected for retrieval, although the contrastive training loss uses normalized vectors. I retune BM25 fusion and select 75\% fine-tuned dense and 25\% BM25 with fusion constant 10.
+
+\subsection{Stage 4: Examining Candidate Products Jointly}
+The fine-tuned retriever reaches 0.9120 validation Recall@100, but only 0.5945 Recall@10. This suggests two distinct challenges: finding the correct product somewhere in the candidate list and placing it among the final ten. I add a cross-encoder to address the second challenge.
+
+I first combine BM25, pretrained dense and fine-tuned dense rankings. My small fusion grid includes constants 0, 10 and 60, including the coursework's reciprocal-rank variant without an added constant. Validation selects weights 0.20, 0.20 and 0.60, respectively, with constant 10. I form a 100-product pool while retaining the previous hybrid's top ten. I never insert a validation or test target using its label.
+
+I initialize \texttt{cross-encoder/ms-marco-MiniLM-L6-v2}, whose publisher documents MS MARCO ranking training~\cite{crossencoder}. It reads the reviews together with each candidate's metadata and produces one relevance score. I share a nominal 300-token query budget across the five reviews and reserve 209 metadata tokens within its 512-token pair limit.
+
+I fine-tune it using groups of one correct product and seven distinct negatives. When enough candidates are available, I use three very hard dense negatives, two moderately hard dense negatives, one BM25 negative and one random product. I optimize softmax cross-entropy within each group. I use four query groups per microbatch, two-step accumulation, learning rate 0.00002, and the same warmup, weight-decay and clipping settings as Stage 3. I run four epochs and select epoch 3 by validation Recall@10.
+
+I test cross-encoder-only ordering and blends with the earlier retrieval ranking. I convert both to within-pool rank percentiles and compare cross-encoder weights 0, 0.25, 0.50, 0.75 and 1. I reuse the same joint scores for these comparisons; blending does not require another cross-encoder pass. The selected 50/50 blend outperforms cross-encoder-only ordering on validation. I therefore keep complementary retrieval evidence rather than assuming a more expensive scorer must always rank better alone.
+
+\subsection{Stage 5: Category-Assisted Learning and Wider Pools}
+I next test whether category supervision can improve the dense representation. I use the taxonomy to define 500 prediction targets and take the labels from training queries' \texttt{category\_path}. I continue from the Stage 3 encoder and add a shared layer-normalization and linear classification head. I predict the category from both the review representation and its correct product's representation.
+
+I combine retrieval cross-entropy with the average query/product category cross-entropy, using category weight 0.1 after a short 100-update ramp. Product matching remains the main goal. Category prediction encourages recognition of broad product types, while ranking still requires distinguishing the exact item. I do not restrict retrieval to one category or to the top five predicted categories. The category head is used for training; final retrieval still searches the full catalog.
+
+I reuse the updated hard-negative pools mined by Stage 4. For each query I sample one incorrect dense match and one incorrect BM25 match, in addition to in-batch candidates. I train three epochs with batch size 12, encoder learning rate 0.00001 and category-head learning rate 0.0003. I retain temperature 0.05, weight decay 0.01, warmup and clipping. This changes both supervision and the ranking-training setup, so I do not claim to have isolated the effect of category prediction alone.
+
+I evaluate each epoch as a possible addition to the three earlier retrievers. I test a new-retriever weight of 0.25, 0.50 or 0.75 and candidate depths of 100, 200 or the complete union. Each configuration uses four top-100 retrieval lists, so its union contains at most 400 products. I reuse Stage 4's selected cross-encoder and cache scores by query and product identity, calculating only previously unseen pairs. I exclude padded entries from scoring and rank calculations.
+
+My final choice uses the epoch-2 category-assisted encoder with cosine similarity. The retrieval weights are 10\% BM25, 10\% pretrained dense, 30\% Stage 3 dense and 50\% category-assisted dense, with fusion constant 10. I select 100 candidates and use a final blend of 25\% cross-encoder rank and 75\% retrieval rank. I retain Stage 4's top ten in the pool as a safeguard, without forcing them into the final output.
+
+\section{Results and What I Learned}
+\subsection{Public Kaggle Comparison}
+Table~\ref{tab:public} reports my actual public leaderboard results. Fine-tuning gives the largest individual step: pure dense Recall@10 rises from 0.42360 to 0.62151. BM25 remains useful after fine-tuning, improving the hybrid to 0.63762. Cross-encoder training and blending raise it to 0.68697, and Stage 5 reaches 0.71517. The final result is 36.99 percentage points above BM25 and 2.82 points above Stage 4.
+\begin{table}[t]
+ \caption{My confirmed public Kaggle Recall@10 scores, reported as fractions. Stage 5 is my selected final method and best observed public result.}
+ \label{tab:public}
+ \centering
+ \begin{tabularx}{\linewidth}{@{}Xr@{}}
+ \toprule
+ Method & Recall@10\\
+ \midrule
+ Stage 1: BM25 & 0.34525\\
+ Stage 2: pretrained dense & 0.42360\\
+ Stage 2: BM25 + pretrained dense & 0.44969\\
+ Stage 3: fine-tuned dense & 0.62151\\
+ Stage 3: BM25 + fine-tuned dense & 0.63762\\
+ Stage 4: three-way retrieval + trained reranker blend & 0.68697\\
+ \textbf{Stage 5: category-assisted hybrid + reranker blend} & \textbf{0.71517}\\
+ \bottomrule
+ \end{tabularx}
+\end{table}
+
+\subsection{Validation and Complementary Rankings}
+On my fixed validation split, Stage 4's selected blend reaches 0.6685 Recall@10, compared with 0.6350 for cross-encoder-only ordering of the same pool. The generic pretrained cross-encoder had reached only 0.3145 without project fine-tuning. This reinforces my decision to measure transfer to review matching rather than assume general ranking ability is sufficient.
+
+Stage 4 places the correct product in its 100-candidate pool for 92.20\% of validation queries. After reranking, 156 of the 2,000 queries still fail because the target is absent from the pool, while 507 have the target available but outside the final ten. Compared with the Stage 3 hybrid, Stage 4 rescues 204 queries and loses 85 previously correct queries, giving a net gain of 119. This shows both the benefit and the remaining errors of reranking.
+
+Stage 5 increases validation Recall@10 to 0.6945, or 52 additional correct queries relative to Stage 4, and raises the selected 100-product pool's coverage to 0.9465. The category-assisted epoch-2 encoder alone reaches 0.6505 Recall@10 and 0.9350 Recall@100. Its category accuracy is 72.60\% at top one and 92.95\% at top five; these are diagnostic classification measurements, not product-retrieval scores.
+
+\subsection{Why I Selected Epoch 2 and 100 Candidates}
+Table~\ref{tab:epochs} shows why I select the complete pipeline rather than the retriever alone. Epoch 3 has the best standalone dense Recall@10, but epoch 2 contributes the best combined result. A stronger standalone retriever is not necessarily the most useful partner for the existing rankings.
+\begin{table}[t]
+ \caption{Stage 5 validation by category-assisted encoder epoch. The pipeline column is the best pool/fusion/blend setting tested for that epoch.}
+ \label{tab:epochs}
+ \centering
+ \begin{tabular}{@{}lrr@{}}
+ \toprule
+ Epoch & Dense Recall@10 & Pipeline Recall@10\\
+ \midrule
+ 1 & 0.6320 & 0.6875\\
+ \textbf{2} & 0.6505 & \textbf{0.6945}\\
+ 3 & \textbf{0.6545} & 0.6910\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+I also test wider pools rather than assume 100 is optimal. With the selected epoch and retrieval weights, 200 candidates increase coverage to 0.9700 but give Recall@10 of 0.6930. The full union averages about 252 candidates, reaches coverage 0.9745 and gives Recall@10 of 0.6925. The 100-product pool gives the best measured Recall@10 of 0.6945 while requiring less scoring. These small differences do not establish statistical significance, but they support my practical choice of the smaller pool. More available correct products do not automatically translate into a better final top ten when more competing products are also introduced.
+
+\section{Case Studies and Limitations}
+I inspect two held-out examples using my saved Stage 4 diagnostics and the provided review/catalog records. I label their stage explicitly rather than attribute unverified item-level predictions to Stage 5.
+\input{case_studies}
+
+\subsection{Limits of the Evidence}
+My methods can lose distinctive details through truncation, and incomplete metadata can leave multiple products difficult to distinguish. Category supervision adds broad structure but cannot resolve every same-category variant. My observed Stage 5 improvement combines category learning, continued ranking training, fresh negatives and new fusion settings; a controlled continuation-training baseline without category loss would be needed to isolate the category contribution.
+
+I reuse one validation split for similarity, checkpoint, fusion, pool-depth and blend selection, including 150 Stage 5 configuration comparisons. This can overfit the validation set. I keep the search predefined, select complete configurations using validation and then report actual public scores separately. I do not treat small score differences as statistically significant or assume the public result guarantees the same private-set improvement.
+
+For the assignment's shower-curtain illustration, I interpret the tropical floral design as a nature-inspired theme that can make a bathroom feel more relaxing. Such descriptive cues may help semantic matching, but the visual theme alone does not establish an exact product ID.
+
+\section{Implementation and Reproducibility}
+I run the neural experiments on an NVIDIA L4 in SageMaker using PyTorch 2.10.0+cu128 and Transformers 4.57.3. I fix Python, NumPy, PyTorch and CUDA seeds to 42, retain the product-disjoint split and input checksums, and record exact model revisions. I preserve my stage scripts, notebooks, configurations, checkpoints and validation diagnostics. My code repository is \url{https://github.com/killuasmurf/20262R0136DATA30400}.
+
+I use only the provided project data and the permitted pretrained checkpoints. The publishers document general retrieval/MS MARCO training for the selected models~\cite{contrievercode,crossencoder}; I do not introduce external product datasets or external LLM API calls into the training/inference pipeline. Review processing remains local. I cache embeddings and pair scores and save progress so that a restart can reuse completed work. The recorded end-to-end worker durations, including evaluation and inference, are about 105 minutes for Stage 4 and 84 minutes for Stage 5.
+
+I retain earlier submissions as fallbacks and validate that my final CSV has one row per test query in the original order, with ten distinct valid product IDs. My final output is \texttt{outputs/stage5\_category/2026952795\_final.csv}. The central lesson from my experiments is to improve both candidate discovery and final selection, while choosing components by their contribution to the complete retrieval pipeline.
+
+\begin{thebibliography}{5}
+\bibitem{bm25}
+Stephen Robertson and Hugo Zaragoza. 2009.
+The Probabilistic Relevance Framework: BM25 and Beyond.
+\emph{Foundations and Trends in Information Retrieval} 3, 4, 333--389.
+\url{https://doi.org/10.1561/1500000019}
+\bibitem{contriever}
+Gautier Izacard, Mathilde Caron, Lucas Hosseini, Sebastian Riedel, Piotr Bojanowski, Armand Joulin, and Edouard Grave. 2022.
+Unsupervised Dense Information Retrieval with Contrastive Learning.
+\emph{Transactions on Machine Learning Research}.
+\url{https://arxiv.org/abs/2112.09118}
+\bibitem{contrievercode}
+Facebook Research. Contriever: publisher implementation and pretrained-model documentation.
+\url{https://github.com/facebookresearch/contriever}. Accessed December 19, 2026.
+\bibitem{rrf}
+Gordon V. Cormack, Charles L. A. Clarke, and Stefan B\"uttcher. 2009.
+Reciprocal Rank Fusion outperforms Condorcet and Individual Rank Learning Methods.
+In \emph{Proceedings of SIGIR}, 758--759.
+\url{https://doi.org/10.1145/1571941.1572114}
+\bibitem{crossencoder}
+Sentence Transformers. MS MARCO MiniLM-L6-v2: publisher cross-encoder model card.
+\url{https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2}. Accessed December 19, 2026.
+\end{thebibliography}
+\end{document}
