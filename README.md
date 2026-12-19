@@ -58,7 +58,7 @@ I do not redistribute the raw course data. I check its hashes against the record
 
 ## Option A: predict from my selected trained checkpoints
 
-Checkpoint bundle: **NOT YET HOSTED: I must upload the separate model backup and add its download link before submission.**
+Checkpoint bundle: **[Download selected model checkpoints](https://drive.google.com/file/d/19q8xwq2v-163bwOJtEmH_B4FKp5aPSn1/view?usp=sharing)**
 
 Bundle filename: `data304_selected_models.tar.gz`  
 SHA-256: `955a8ad8b88626c7380f44cca317b3dacb900ff968f743acab3b582f3cc7f5e1`
