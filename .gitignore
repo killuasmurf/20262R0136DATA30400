@@ -1,0 +1,19 @@
+# I keep runtime data and model artifacts outside Git.
+data/
+artifacts/
+work/
+hf_cache/
+outputs/
+checkpoints/
+logs/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+*.npy
+*.npz
+*.pt
+*.bin
+*.safetensors
+*.tar.gz
+.env
+.venv/
