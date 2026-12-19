@@ -1,0 +1,10 @@
+{
+  "model_id": "facebook/contriever-msmarco",
+  "revision": "abe8c1493371369031bcb1e02acb754cf4e162fa",
+  "publisher_training_description": "Contriever: unsupervised CCNet + English Wikipedia; this checkpoint then fine-tuned on MS MARCO.",
+  "publisher_source": "https://github.com/facebookresearch/contriever#pre-trained-models",
+  "model_card": "https://huggingface.co/facebook/contriever-msmarco",
+  "project_data_finetuning": false,
+  "external_llm_api_calls": 0,
+  "note": "Only weights/tokenizer files are downloaded; review text is processed locally."
+}

@@ -1,0 +1,13 @@
+{
+  "method": "bm25_finetuned_dense_rrf",
+  "rrf_constant": 10,
+  "dense_weight": 0.75,
+  "validation": {
+    "recall_at_1": 0.272,
+    "recall_at_10": 0.609,
+    "recall_at_100": 0.9165
+  },
+  "kaggle_public_recall_at_10": null,
+  "selection": "held-out validation only",
+  "fine_tuned_checkpoint": "/home/ec2-user/SageMaker/data304_final/checkpoints/finetuned_ltr/best"
+}

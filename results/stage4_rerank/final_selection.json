@@ -1,0 +1,92 @@
+{
+  "method": "cross_encoder_blend",
+  "validation": {
+    "recall_at_1": 0.323,
+    "recall_at_10": 0.6685,
+    "recall_at_50": 0.8775,
+    "recall_at_100": 0.922
+  },
+  "best_cross_encoder": {
+    "tag": "epoch_03_step_006750",
+    "selected": {
+      "cross_encoder_weight": 0.5,
+      "validation": {
+        "recall_at_1": 0.323,
+        "recall_at_10": 0.6685,
+        "recall_at_50": 0.8775,
+        "recall_at_100": 0.922
+      }
+    },
+    "grid": [
+      {
+        "cross_encoder_weight": 0,
+        "validation": {
+          "recall_at_1": 0.2705,
+          "recall_at_10": 0.614,
+          "recall_at_50": 0.8525,
+          "recall_at_100": 0.922
+        }
+      },
+      {
+        "cross_encoder_weight": 0.25,
+        "validation": {
+          "recall_at_1": 0.308,
+          "recall_at_10": 0.661,
+          "recall_at_50": 0.8665,
+          "recall_at_100": 0.922
+        }
+      },
+      {
+        "cross_encoder_weight": 0.5,
+        "validation": {
+          "recall_at_1": 0.323,
+          "recall_at_10": 0.6685,
+          "recall_at_50": 0.8775,
+          "recall_at_100": 0.922
+        }
+      },
+      {
+        "cross_encoder_weight": 0.75,
+        "validation": {
+          "recall_at_1": 0.333,
+          "recall_at_10": 0.6655,
+          "recall_at_50": 0.876,
+          "recall_at_100": 0.922
+        }
+      },
+      {
+        "cross_encoder_weight": 1.0,
+        "validation": {
+          "recall_at_1": 0.3095,
+          "recall_at_10": 0.635,
+          "recall_at_50": 0.867,
+          "recall_at_100": 0.922
+        }
+      }
+    ],
+    "epoch": 3,
+    "global_step": 6750,
+    "train_loss": 1.2008185460041794,
+    "completed_training_queries": 18000,
+    "partial_epoch": false
+  },
+  "retrieval_fallback": {
+    "recall_at_1": 0.2705,
+    "recall_at_10": 0.614,
+    "recall_at_50": 0.8525,
+    "recall_at_100": 0.922
+  },
+  "fusion": {
+    "constant": 10,
+    "weights_bm25_pretrained_finetuned": [
+      0.2,
+      0.2,
+      0.6
+    ],
+    "recall_at_10": 0.614
+  },
+  "complete": true,
+  "stopped_training_for_budget": false,
+  "selection": "Original held-out validation Recall@10; no Kaggle feedback used",
+  "final_csv": "/home/ec2-user/SageMaker/data304_final/outputs/stage4_rerank/2026952795_final.csv"
+}

@@ -1,0 +1,43 @@
+{
+  "method": "category_assisted_hybrid_rerank",
+  "validation": {
+    "recall_at_10": 0.6945
+  },
+  "baseline_stage4_validation": 0.6685,
+  "baseline_stage4_public_kaggle": 0.68697,
+  "selected_proposal": {
+    "category_tag": "epoch_02_step_003000",
+    "new_dense_weight": 0.5,
+    "depth": 100,
+    "cross_encoder_weight": 0.25,
+    "weights": [
+      0.1,
+      0.1,
+      0.3,
+      0.5
+    ],
+    "rrf_constant": 10,
+    "validation": {
+      "recall_at_10": 0.6945,
+      "candidate_coverage": 0.9465
+    },
+    "mean_pool_size": 100.0,
+    "mean_pairs_not_in_stage4_cache": 27.41
+  },
+  "selected_test_scoring_complete": true,
+  "complete": true,
+  "cross_encoder_retrained": false,
+  "category_hard_filtering": false,
+  "category_effect_isolated": false,
+  "selection": "Original validation only; no automatic Kaggle selection",
+  "seconds_this_invocation": 5036.0,
+  "soft_budget_hours": 4.5,
+  "external_llm_api_calls": 0,
+  "final_csv": "/home/ec2-user/SageMaker/data304_final/outputs/stage5_category/2026952795_final.csv",
+  "packages": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.3",
+    "numpy": "2.2.6",
+    "scipy": "1.15.2"
+  }
+}

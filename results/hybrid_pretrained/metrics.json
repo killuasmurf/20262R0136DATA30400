@@ -1,0 +1,13 @@
+{
+  "method": "bm25_pretrained_dense_rrf",
+  "selection": "validation Recall@10 only",
+  "rrf_constant": 10,
+  "dense_weight": 0.5,
+  "validation": {
+    "recall_at_1": 0.1735,
+    "recall_at_10": 0.433,
+    "recall_at_100": 0.754
+  },
+  "kaggle_public_recall_at_10": null,
+  "input_candidates": "BM25 top100 + selected pretrained dense top100"
+}

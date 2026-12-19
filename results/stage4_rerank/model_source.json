@@ -1,0 +1,8 @@
+{
+  "model_id": "cross-encoder/ms-marco-MiniLM-L6-v2",
+  "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+  "publisher_model_card": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2",
+  "documented_finetuning": "MS MARCO Passage Ranking",
+  "amazon_product_finetuning": "Not documented for this published checkpoint",
+  "inference_location": "Local SageMaker GPU only; no text API calls"
+}

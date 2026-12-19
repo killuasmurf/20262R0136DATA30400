@@ -1,0 +1,23 @@
+{
+  "fine_tuned": {
+    "recall_at_1": 0.274,
+    "recall_at_10": 0.5945,
+    "recall_at_50": 0.8305,
+    "recall_at_100": 0.912
+  },
+  "original_stage3_hybrid": {
+    "recall_at_1": 0.272,
+    "recall_at_10": 0.609,
+    "recall_at_50": 0.847,
+    "recall_at_100": 0.9165
+  },
+  "stage4_candidate_pool": {
+    "recall_at_1": 0.2705,
+    "recall_at_10": 0.614,
+    "recall_at_50": 0.8525,
+    "recall_at_100": 0.922
+  },
+  "candidate_pool_recall": 0.922,
+  "pool_size": 100,
+  "union_all_three_recall": 0.958
+}

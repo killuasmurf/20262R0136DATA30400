@@ -1,0 +1,101 @@
+[
+  {
+    "tag": "epoch_01_step_001500",
+    "epoch": 1,
+    "partial_epoch": false,
+    "trained_queries": 18000,
+    "rank_loss": 0.51249173241357,
+    "category_loss": 2.6781698879996934,
+    "encoder_directory": "/home/ec2-user/SageMaker/data304_final/checkpoints/stage5_category/epoch_01_step_001500/encoder",
+    "similarity": "cosine",
+    "validation": {
+      "recall_at_1": 0.3165,
+      "recall_at_10": 0.632,
+      "recall_at_50": 0.861,
+      "recall_at_100": 0.9305
+    },
+    "alternatives": {
+      "cosine": {
+        "recall_at_1": 0.3165,
+        "recall_at_10": 0.632,
+        "recall_at_50": 0.861,
+        "recall_at_100": 0.9305
+      },
+      "dot": {
+        "recall_at_1": 0.294,
+        "recall_at_10": 0.6295,
+        "recall_at_50": 0.859,
+        "recall_at_100": 0.931
+      }
+    },
+    "category_query_accuracy_top1": 0.6920000314712524,
+    "category_query_accuracy_top5": 0.9095000624656677,
+    "embedding_directory": "/home/ec2-user/SageMaker/data304_final/outputs/stage5_category/category_evaluation/epoch_01_step_001500"
+  },
+  {
+    "tag": "epoch_02_step_003000",
+    "epoch": 2,
+    "partial_epoch": false,
+    "trained_queries": 18000,
+    "rank_loss": 0.4151929080237945,
+    "category_loss": 0.7928780765334765,
+    "encoder_directory": "/home/ec2-user/SageMaker/data304_final/checkpoints/stage5_category/epoch_02_step_003000/encoder",
+    "similarity": "cosine",
+    "validation": {
+      "recall_at_1": 0.3215,
+      "recall_at_10": 0.6505,
+      "recall_at_50": 0.873,
+      "recall_at_100": 0.935
+    },
+    "alternatives": {
+      "cosine": {
+        "recall_at_1": 0.3215,
+        "recall_at_10": 0.6505,
+        "recall_at_50": 0.873,
+        "recall_at_100": 0.935
+      },
+      "dot": {
+        "recall_at_1": 0.287,
+        "recall_at_10": 0.635,
+        "recall_at_50": 0.8705,
+        "recall_at_100": 0.9335
+      }
+    },
+    "category_query_accuracy_top1": 0.7260000109672546,
+    "category_query_accuracy_top5": 0.9295000433921814,
+    "embedding_directory": "/home/ec2-user/SageMaker/data304_final/outputs/stage5_category/category_evaluation/epoch_02_step_003000"
+  },
+  {
+    "tag": "epoch_03_step_004500",
+    "epoch": 3,
+    "partial_epoch": false,
+    "trained_queries": 18000,
+    "rank_loss": 0.3450728691741824,
+    "category_loss": 0.5658112806727489,
+    "encoder_directory": "/home/ec2-user/SageMaker/data304_final/checkpoints/stage5_category/epoch_03_step_004500/encoder",
+    "similarity": "cosine",
+    "validation": {
+      "recall_at_1": 0.3265,
+      "recall_at_10": 0.6545,
+      "recall_at_50": 0.8645,
+      "recall_at_100": 0.936
+    },
+    "alternatives": {
+      "cosine": {
+        "recall_at_1": 0.3265,
+        "recall_at_10": 0.6545,
+        "recall_at_50": 0.8645,
+        "recall_at_100": 0.936
+      },
+      "dot": {
+        "recall_at_1": 0.2975,
+        "recall_at_10": 0.6375,
+        "recall_at_50": 0.8705,
+        "recall_at_100": 0.9325
+      }
+    },
+    "category_query_accuracy_top1": 0.7295000553131104,
+    "category_query_accuracy_top5": 0.9300000667572021,
+    "embedding_directory": "/home/ec2-user/SageMaker/data304_final/outputs/stage5_category/category_evaluation/epoch_03_step_004500"
+  }
+]

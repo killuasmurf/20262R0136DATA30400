@@ -1,0 +1,37 @@
+{
+  "method": "bm25",
+  "seed": 42,
+  "k1": 1.2,
+  "b": 0.75,
+  "catalog_size": 50000,
+  "validation_size": 2000,
+  "metadata_fields": [
+    "title",
+    "store",
+    "features",
+    "description"
+  ],
+  "query_aggregation": "concatenate five review texts; unique processed query terms",
+  "preprocessing": "HTML removal/unescape; lowercase alphanumeric tokens; fixed stopwords; no stemming",
+  "length_definition": "number of tokens after preprocessing",
+  "tie_break": "ascending catalog row index",
+  "validation_zero_overlap_queries": 0,
+  "validation": {
+    "recall_at_1": 0.1215,
+    "recall_at_10": 0.3235,
+    "recall_at_100": 0.638
+  },
+  "kaggle_public_recall_at_10": null,
+  "input_sha256": {
+    "catalog.json": "8862de3da0ad211eae04beff4dfeecabbc4ba68a346e014b63670bb9362f440d",
+    "train_gold.json": "8802f520f524f430ab796fc15ab14bb6acc6f6d0c414573faf5258798df4c80c",
+    "test_queries.json": "3f175c4a9517df20b15547b04f5ac556ccee56c51862d0ebc0705477429d87a8"
+  },
+  "packages": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.2"
+  },
+  "python": "3.10.20 | packaged by conda-forge | (main, Jun 11 2026, 03:31:56) [GCC 14.3.0]",
+  "test_zero_overlap_queries": 0,
+  "runtime_seconds": 59.18
+}

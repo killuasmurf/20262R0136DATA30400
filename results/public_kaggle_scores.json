@@ -1,0 +1,14 @@
+{
+  "metric": "Recall@10",
+  "split": "public Kaggle",
+  "source": "User-confirmed leaderboard submissions",
+  "scores": {
+    "bm25": 0.34525,
+    "pretrained_dense": 0.4236,
+    "pretrained_hybrid": 0.44969,
+    "finetuned_dense": 0.62151,
+    "finetuned_hybrid": 0.63762,
+    "stage4": 0.68697,
+    "stage5": 0.71517
+  }
+}

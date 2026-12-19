@@ -1,0 +1,319 @@
+[
+  {
+    "tag": "pretrained",
+    "selected": {
+      "cross_encoder_weight": 0,
+      "validation": {
+        "recall_at_1": 0.2705,
+        "recall_at_10": 0.614,
+        "recall_at_50": 0.8525,
+        "recall_at_100": 0.922
+      }
+    },
+    "grid": [
+      {
+        "cross_encoder_weight": 0,
+        "validation": {
+          "recall_at_1": 0.2705,
+          "recall_at_10": 0.614,
+          "recall_at_50": 0.8525,
+          "recall_at_100": 0.922
+        }
+      },
+      {
+        "cross_encoder_weight": 0.25,
+        "validation": {
+          "recall_at_1": 0.198,
+          "recall_at_10": 0.5785,
+          "recall_at_50": 0.853,
+          "recall_at_100": 0.922
+        }
+      },
+      {
+        "cross_encoder_weight": 0.5,
+        "validation": {
+          "recall_at_1": 0.1665,
+          "recall_at_10": 0.483,
+          "recall_at_50": 0.828,
+          "recall_at_100": 0.922
+        }
+      },
+      {
+        "cross_encoder_weight": 0.75,
+        "validation": {
+          "recall_at_1": 0.14,
+          "recall_at_10": 0.409,
+          "recall_at_50": 0.752,
+          "recall_at_100": 0.922
+        }
+      },
+      {
+        "cross_encoder_weight": 1.0,
+        "validation": {
+          "recall_at_1": 0.093,
+          "recall_at_10": 0.3145,
+          "recall_at_50": 0.704,
+          "recall_at_100": 0.922
+        }
+      }
+    ],
+    "epoch": 0,
+    "train_loss": null
+  },
+  {
+    "tag": "epoch_01_step_002250",
+    "selected": {
+      "cross_encoder_weight": 0.25,
+      "validation": {
+        "recall_at_1": 0.305,
+        "recall_at_10": 0.66,
+        "recall_at_50": 0.8685,
+        "recall_at_100": 0.922
+      }
+    },
+    "grid": [
+      {
+        "cross_encoder_weight": 0,
+        "validation": {
+          "recall_at_1": 0.2705,
+          "recall_at_10": 0.614,
+          "recall_at_50": 0.8525,
+          "recall_at_100": 0.922
+        }
+      },
+      {
+        "cross_encoder_weight": 0.25,
+        "validation": {
+          "recall_at_1": 0.305,
+          "recall_at_10": 0.66,
+          "recall_at_50": 0.8685,
+          "recall_at_100": 0.922
+        }
+      },
+      {
+        "cross_encoder_weight": 0.5,
+        "validation": {
+          "recall_at_1": 0.3135,
+          "recall_at_10": 0.6585,
+          "recall_at_50": 0.88,
+          "recall_at_100": 0.922
+        }
+      },
+      {
+        "cross_encoder_weight": 0.75,
+        "validation": {
+          "recall_at_1": 0.3165,
+          "recall_at_10": 0.6575,
+          "recall_at_50": 0.8695,
+          "recall_at_100": 0.922
+        }
+      },
+      {
+        "cross_encoder_weight": 1.0,
+        "validation": {
+          "recall_at_1": 0.2875,
+          "recall_at_10": 0.628,
+          "recall_at_50": 0.8645,
+          "recall_at_100": 0.922
+        }
+      }
+    ],
+    "epoch": 1,
+    "global_step": 2250,
+    "train_loss": 1.509990965190861,
+    "completed_training_queries": 18000,
+    "partial_epoch": false
+  },
+  {
+    "tag": "epoch_02_step_004500",
+    "selected": {
+      "cross_encoder_weight": 0.5,
+      "validation": {
+        "recall_at_1": 0.3255,
+        "recall_at_10": 0.666,
+        "recall_at_50": 0.8825,
+        "recall_at_100": 0.922
+      }
+    },
+    "grid": [
+      {
+        "cross_encoder_weight": 0,
+        "validation": {
+          "recall_at_1": 0.2705,
+          "recall_at_10": 0.614,
+          "recall_at_50": 0.8525,
+          "recall_at_100": 0.922
+        }
+      },
+      {
+        "cross_encoder_weight": 0.25,
+        "validation": {
+          "recall_at_1": 0.3105,
+          "recall_at_10": 0.6605,
+          "recall_at_50": 0.8665,
+          "recall_at_100": 0.922
+        }
+      },
+      {
+        "cross_encoder_weight": 0.5,
+        "validation": {
+          "recall_at_1": 0.3255,
+          "recall_at_10": 0.666,
+          "recall_at_50": 0.8825,
+          "recall_at_100": 0.922
+        }
+      },
+      {
+        "cross_encoder_weight": 0.75,
+        "validation": {
+          "recall_at_1": 0.3395,
+          "recall_at_10": 0.665,
+          "recall_at_50": 0.8755,
+          "recall_at_100": 0.922
+        }
+      },
+      {
+        "cross_encoder_weight": 1.0,
+        "validation": {
+          "recall_at_1": 0.314,
+          "recall_at_10": 0.634,
+          "recall_at_50": 0.87,
+          "recall_at_100": 0.922
+        }
+      }
+    ],
+    "epoch": 2,
+    "global_step": 4500,
+    "train_loss": 1.280491418791314,
+    "completed_training_queries": 18000,
+    "partial_epoch": false
+  },
+  {
+    "tag": "epoch_03_step_006750",
+    "selected": {
+      "cross_encoder_weight": 0.5,
+      "validation": {
+        "recall_at_1": 0.323,
+        "recall_at_10": 0.6685,
+        "recall_at_50": 0.8775,
+        "recall_at_100": 0.922
+      }
+    },
+    "grid": [
+      {
+        "cross_encoder_weight": 0,
+        "validation": {
+          "recall_at_1": 0.2705,
+          "recall_at_10": 0.614,
+          "recall_at_50": 0.8525,
+          "recall_at_100": 0.922
+        }
+      },
+      {
+        "cross_encoder_weight": 0.25,
+        "validation": {
+          "recall_at_1": 0.308,
+          "recall_at_10": 0.661,
+          "recall_at_50": 0.8665,
+          "recall_at_100": 0.922
+        }
+      },
+      {
+        "cross_encoder_weight": 0.5,
+        "validation": {
+          "recall_at_1": 0.323,
+          "recall_at_10": 0.6685,
+          "recall_at_50": 0.8775,
+          "recall_at_100": 0.922
+        }
+      },
+      {
+        "cross_encoder_weight": 0.75,
+        "validation": {
+          "recall_at_1": 0.333,
+          "recall_at_10": 0.6655,
+          "recall_at_50": 0.876,
+          "recall_at_100": 0.922
+        }
+      },
+      {
+        "cross_encoder_weight": 1.0,
+        "validation": {
+          "recall_at_1": 0.3095,
+          "recall_at_10": 0.635,
+          "recall_at_50": 0.867,
+          "recall_at_100": 0.922
+        }
+      }
+    ],
+    "epoch": 3,
+    "global_step": 6750,
+    "train_loss": 1.2008185460041794,
+    "completed_training_queries": 18000,
+    "partial_epoch": false
+  },
+  {
+    "tag": "epoch_04_step_009000",
+    "selected": {
+      "cross_encoder_weight": 0.75,
+      "validation": {
+        "recall_at_1": 0.333,
+        "recall_at_10": 0.6675,
+        "recall_at_50": 0.8755,
+        "recall_at_100": 0.922
+      }
+    },
+    "grid": [
+      {
+        "cross_encoder_weight": 0,
+        "validation": {
+          "recall_at_1": 0.2705,
+          "recall_at_10": 0.614,
+          "recall_at_50": 0.8525,
+          "recall_at_100": 0.922
+        }
+      },
+      {
+        "cross_encoder_weight": 0.25,
+        "validation": {
+          "recall_at_1": 0.311,
+          "recall_at_10": 0.6585,
+          "recall_at_50": 0.867,
+          "recall_at_100": 0.922
+        }
+      },
+      {
+        "cross_encoder_weight": 0.5,
+        "validation": {
+          "recall_at_1": 0.32,
+          "recall_at_10": 0.6665,
+          "recall_at_50": 0.879,
+          "recall_at_100": 0.922
+        }
+      },
+      {
+        "cross_encoder_weight": 0.75,
+        "validation": {
+          "recall_at_1": 0.333,
+          "recall_at_10": 0.6675,
+          "recall_at_50": 0.8755,
+          "recall_at_100": 0.922
+        }
+      },
+      {
+        "cross_encoder_weight": 1.0,
+        "validation": {
+          "recall_at_1": 0.306,
+          "recall_at_10": 0.6375,
+          "recall_at_50": 0.865,
+          "recall_at_100": 0.922
+        }
+      }
+    ],
+    "epoch": 4,
+    "global_step": 9000,
+    "train_loss": 1.1377712076554696,
+    "completed_training_queries": 18000,
+    "partial_epoch": false
+  }
+]

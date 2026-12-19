@@ -1,0 +1,122 @@
+{
+  "method": "pretrained_dense",
+  "model": {
+    "model_id": "facebook/contriever-msmarco",
+    "revision": "abe8c1493371369031bcb1e02acb754cf4e162fa",
+    "publisher_training_description": "Contriever: unsupervised CCNet + English Wikipedia; this checkpoint then fine-tuned on MS MARCO.",
+    "publisher_source": "https://github.com/facebookresearch/contriever#pre-trained-models",
+    "model_card": "https://huggingface.co/facebook/contriever-msmarco",
+    "project_data_finetuning": false,
+    "external_llm_api_calls": 0,
+    "note": "Only weights/tokenizer files are downloaded; review text is processed locally."
+  },
+  "config": {
+    "model_id": "facebook/contriever-msmarco",
+    "revision": "abe8c1493371369031bcb1e02acb754cf4e162fa",
+    "doc_length": 384,
+    "query_length": 512,
+    "query_aggregation": "equal token quota per review; concatenate five with SEP; mask-aware mean pooling",
+    "document_format": "nonempty Title/Store/Features/Description fields in that order",
+    "precision": "bf16",
+    "seed": 42,
+    "input_sha256": {
+      "catalog.json": "8862de3da0ad211eae04beff4dfeecabbc4ba68a346e014b63670bb9362f440d",
+      "train_gold.json": "8802f520f524f430ab796fc15ab14bb6acc6f6d0c414573faf5258798df4c80c",
+      "test_queries.json": "3f175c4a9517df20b15547b04f5ac556ccee56c51862d0ebc0705477429d87a8"
+    },
+    "split_sha256": "90e95ed248bd759f3228d9d91b4f040e434445c03cb2d03dd3d0fb5e5fb28dfd"
+  },
+  "similarity": "cosine",
+  "validation_alternatives": {
+    "dot": {
+      "recall_at_1": 0.149,
+      "recall_at_10": 0.4015,
+      "recall_at_100": 0.7455
+    },
+    "cosine": {
+      "recall_at_1": 0.159,
+      "recall_at_10": 0.402,
+      "recall_at_100": 0.756
+    }
+  },
+  "validation": {
+    "recall_at_1": 0.159,
+    "recall_at_10": 0.402,
+    "recall_at_100": 0.756
+  },
+  "kaggle_public_recall_at_10": null,
+  "packages": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.3",
+    "huggingface-hub": "0.36.2",
+    "numpy": "2.2.6",
+    "scipy": "1.15.2"
+  },
+  "cache_directory": "/home/ec2-user/SageMaker/data304_final/outputs/dense_pretrained/cache/f674a69ff9d8106b",
+  "hybrid_validation_grid": [
+    {
+      "rrf_constant": 10,
+      "dense_weight": 0.25,
+      "validation": {
+        "recall_at_1": 0.147,
+        "recall_at_10": 0.372,
+        "recall_at_100": 0.7145
+      }
+    },
+    {
+      "rrf_constant": 10,
+      "dense_weight": 0.5,
+      "validation": {
+        "recall_at_1": 0.1735,
+        "recall_at_10": 0.433,
+        "recall_at_100": 0.754
+      }
+    },
+    {
+      "rrf_constant": 10,
+      "dense_weight": 0.75,
+      "validation": {
+        "recall_at_1": 0.169,
+        "recall_at_10": 0.4225,
+        "recall_at_100": 0.766
+      }
+    },
+    {
+      "rrf_constant": 60,
+      "dense_weight": 0.25,
+      "validation": {
+        "recall_at_1": 0.1555,
+        "recall_at_10": 0.3795,
+        "recall_at_100": 0.638
+      }
+    },
+    {
+      "rrf_constant": 60,
+      "dense_weight": 0.5,
+      "validation": {
+        "recall_at_1": 0.1675,
+        "recall_at_10": 0.42,
+        "recall_at_100": 0.754
+      }
+    },
+    {
+      "rrf_constant": 60,
+      "dense_weight": 0.75,
+      "validation": {
+        "recall_at_1": 0.17,
+        "recall_at_10": 0.421,
+        "recall_at_100": 0.756
+      }
+    }
+  ],
+  "hybrid_selected": {
+    "rrf_constant": 10,
+    "dense_weight": 0.5,
+    "validation": {
+      "recall_at_1": 0.1735,
+      "recall_at_10": 0.433,
+      "recall_at_100": 0.754
+    }
+  },
+  "runtime_seconds": 230.2
+}

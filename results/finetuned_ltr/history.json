@@ -1,0 +1,50 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 0.4362264957163069,
+    "global_step": 1125,
+    "similarity": "dot",
+    "validation": {
+      "recall_at_1": 0.256,
+      "recall_at_10": 0.5615,
+      "recall_at_100": 0.903
+    },
+    "alternatives": {
+      "cosine": {
+        "recall_at_1": 0.2515,
+        "recall_at_10": 0.5395,
+        "recall_at_100": 0.8955
+      },
+      "dot": {
+        "recall_at_1": 0.256,
+        "recall_at_10": 0.5615,
+        "recall_at_100": 0.903
+      }
+    },
+    "embedding_directory": "/home/ec2-user/SageMaker/data304_final/outputs/finetuned_ltr/evaluation_epoch_01"
+  },
+  {
+    "epoch": 2,
+    "train_loss": 0.26623305453028945,
+    "global_step": 2250,
+    "similarity": "dot",
+    "validation": {
+      "recall_at_1": 0.274,
+      "recall_at_10": 0.5945,
+      "recall_at_100": 0.912
+    },
+    "alternatives": {
+      "cosine": {
+        "recall_at_1": 0.262,
+        "recall_at_10": 0.565,
+        "recall_at_100": 0.8955
+      },
+      "dot": {
+        "recall_at_1": 0.274,
+        "recall_at_10": 0.5945,
+        "recall_at_100": 0.912
+      }
+    },
+    "embedding_directory": "/home/ec2-user/SageMaker/data304_final/outputs/finetuned_ltr/evaluation_epoch_02"
+  }
+]

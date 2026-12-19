@@ -1,0 +1,524 @@
+{
+  "method": "cross_encoder_blend",
+  "validation": {
+    "recall_at_1": 0.323,
+    "recall_at_10": 0.6685,
+    "recall_at_50": 0.8775,
+    "recall_at_100": 0.922
+  },
+  "best_cross_encoder": {
+    "tag": "epoch_03_step_006750",
+    "selected": {
+      "cross_encoder_weight": 0.5,
+      "validation": {
+        "recall_at_1": 0.323,
+        "recall_at_10": 0.6685,
+        "recall_at_50": 0.8775,
+        "recall_at_100": 0.922
+      }
+    },
+    "grid": [
+      {
+        "cross_encoder_weight": 0,
+        "validation": {
+          "recall_at_1": 0.2705,
+          "recall_at_10": 0.614,
+          "recall_at_50": 0.8525,
+          "recall_at_100": 0.922
+        }
+      },
+      {
+        "cross_encoder_weight": 0.25,
+        "validation": {
+          "recall_at_1": 0.308,
+          "recall_at_10": 0.661,
+          "recall_at_50": 0.8665,
+          "recall_at_100": 0.922
+        }
+      },
+      {
+        "cross_encoder_weight": 0.5,
+        "validation": {
+          "recall_at_1": 0.323,
+          "recall_at_10": 0.6685,
+          "recall_at_50": 0.8775,
+          "recall_at_100": 0.922
+        }
+      },
+      {
+        "cross_encoder_weight": 0.75,
+        "validation": {
+          "recall_at_1": 0.333,
+          "recall_at_10": 0.6655,
+          "recall_at_50": 0.876,
+          "recall_at_100": 0.922
+        }
+      },
+      {
+        "cross_encoder_weight": 1.0,
+        "validation": {
+          "recall_at_1": 0.3095,
+          "recall_at_10": 0.635,
+          "recall_at_50": 0.867,
+          "recall_at_100": 0.922
+        }
+      }
+    ],
+    "epoch": 3,
+    "global_step": 6750,
+    "train_loss": 1.2008185460041794,
+    "completed_training_queries": 18000,
+    "partial_epoch": false
+  },
+  "retrieval_fallback": {
+    "recall_at_1": 0.2705,
+    "recall_at_10": 0.614,
+    "recall_at_50": 0.8525,
+    "recall_at_100": 0.922
+  },
+  "fusion": {
+    "constant": 10,
+    "weights_bm25_pretrained_finetuned": [
+      0.2,
+      0.2,
+      0.6
+    ],
+    "recall_at_10": 0.614
+  },
+  "complete": true,
+  "stopped_training_for_budget": false,
+  "selection": "Original held-out validation Recall@10; no Kaggle feedback used",
+  "final_csv": "/home/ec2-user/SageMaker/data304_final/outputs/stage4_rerank/2026952795_final.csv",
+  "config": {
+    "seed": 42,
+    "source": {
+      "model_id": "cross-encoder/ms-marco-MiniLM-L6-v2",
+      "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+      "publisher_model_card": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2",
+      "documented_finetuning": "MS MARCO Passage Ranking",
+      "amazon_product_finetuning": "Not documented for this published checkpoint",
+      "inference_location": "Local SageMaker GPU only; no text API calls"
+    },
+    "epochs": 4,
+    "queries_per_microbatch": 4,
+    "group_size": 8,
+    "accumulation": 2,
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "warmup": 0.1,
+    "gradient_clip": 1.0,
+    "query_budget": 300,
+    "document_budget": 209,
+    "max_pair_length": 512,
+    "candidates": 100,
+    "precision": "bf16",
+    "split_sha256": "90e95ed248bd759f3228d9d91b4f040e434445c03cb2d03dd3d0fb5e5fb28dfd",
+    "implementation_sha256": "5080e07d3a036b23f807c6e16e9b7a774c70f448c91c476e27f14c8ce154cdc6",
+    "inputs_sha256": {
+      "bm25/val": "8d84e68dded0e0a8a49bb6dcbb8f839e07eb599804fa00024bb1d39cf1800f80",
+      "bm25/test": "22862e081cb3bb5b0c3681f5d72db9b8d2900bcb5af69effdab109cd3ed068dd",
+      "dense_pretrained/val": "d0270863c986815f0d9f76d9de1f79be5a36ee5bd8eaeacb92ad2da41518566e",
+      "dense_pretrained/test": "c3c8aeca689cc6c8cb06b7bcb50cef00c93a86ef8ec2635c1ddbe030eb9a82c2",
+      "finetuned_ltr/val": "5a76f63695cf31fcce655ac19a99382ca43bb4862badccd653b89da6b70f6f9f",
+      "finetuned_ltr/test": "2e0db02e14c6d7563100e4226171b99c0778727f9252821ea5986161b6d37ea0",
+      "catalog.json": "8862de3da0ad211eae04beff4dfeecabbc4ba68a346e014b63670bb9362f440d",
+      "train_gold.json": "8802f520f524f430ab796fc15ab14bb6acc6f6d0c414573faf5258798df4c80c",
+      "test_queries.json": "3f175c4a9517df20b15547b04f5ac556ccee56c51862d0ebc0705477429d87a8"
+    },
+    "stage3_training": {
+      "method": "full_encoder_contrastive_learning_to_rank",
+      "model_id": "facebook/contriever-msmarco",
+      "revision": "abe8c1493371369031bcb1e02acb754cf4e162fa",
+      "seed": 42,
+      "epochs": 2,
+      "batch_size": 16,
+      "learning_rate": 2e-05,
+      "temperature": 0.05,
+      "weight_decay": 0.01,
+      "warmup_fraction": 0.1,
+      "gradient_clip": 1.0,
+      "precision": "bf16",
+      "doc_length": 384,
+      "query_length": 512,
+      "negative_strategy": "in-batch positives plus one hard negative per query; alternate BM25/dense top20 pools",
+      "augmentation": "deterministic per-epoch permutation of the five reviews; equal review token quotas",
+      "objective": "cross_entropy(cosine(query, candidate_products) / temperature, correct_product_index)",
+      "parameters_updated": "all pretrained encoder parameters; no external LLM API",
+      "split_sha256": "90e95ed248bd759f3228d9d91b4f040e434445c03cb2d03dd3d0fb5e5fb28dfd",
+      "pretrained_config": {
+        "model_id": "facebook/contriever-msmarco",
+        "revision": "abe8c1493371369031bcb1e02acb754cf4e162fa",
+        "doc_length": 384,
+        "query_length": 512,
+        "query_aggregation": "equal token quota per review; concatenate five with SEP; mask-aware mean pooling",
+        "document_format": "nonempty Title/Store/Features/Description fields in that order",
+        "precision": "bf16",
+        "seed": 42,
+        "input_sha256": {
+          "catalog.json": "8862de3da0ad211eae04beff4dfeecabbc4ba68a346e014b63670bb9362f440d",
+          "train_gold.json": "8802f520f524f430ab796fc15ab14bb6acc6f6d0c414573faf5258798df4c80c",
+          "test_queries.json": "3f175c4a9517df20b15547b04f5ac556ccee56c51862d0ebc0705477429d87a8"
+        },
+        "split_sha256": "90e95ed248bd759f3228d9d91b4f040e434445c03cb2d03dd3d0fb5e5fb28dfd"
+      },
+      "validation_used_for": "checkpoint and similarity selection only; never gradient updates or mining queries"
+    },
+    "stage3_best_epoch": 2,
+    "objective": "groupwise softmax cross-entropy: 1 positive and 7 mixed negatives",
+    "validation_policy": "Fixed original 2000 queries; no validation gradient updates",
+    "selection_policy": "Validation Recall@10; Kaggle not used for automatic selection",
+    "scoring": "Cross-encoder rank percentile blended with fusion rank percentile",
+    "negatives": "Updated Stage 3 top10/top50, BM25 and one random product",
+    "max_hours_this_invocation": 7.5
+  },
+  "candidate_coverage": {
+    "fine_tuned": {
+      "recall_at_1": 0.274,
+      "recall_at_10": 0.5945,
+      "recall_at_50": 0.8305,
+      "recall_at_100": 0.912
+    },
+    "original_stage3_hybrid": {
+      "recall_at_1": 0.272,
+      "recall_at_10": 0.609,
+      "recall_at_50": 0.847,
+      "recall_at_100": 0.9165
+    },
+    "stage4_candidate_pool": {
+      "recall_at_1": 0.2705,
+      "recall_at_10": 0.614,
+      "recall_at_50": 0.8525,
+      "recall_at_100": 0.922
+    },
+    "candidate_pool_recall": 0.922,
+    "pool_size": 100,
+    "union_all_three_recall": 0.958
+  },
+  "history": [
+    {
+      "tag": "pretrained",
+      "selected": {
+        "cross_encoder_weight": 0,
+        "validation": {
+          "recall_at_1": 0.2705,
+          "recall_at_10": 0.614,
+          "recall_at_50": 0.8525,
+          "recall_at_100": 0.922
+        }
+      },
+      "grid": [
+        {
+          "cross_encoder_weight": 0,
+          "validation": {
+            "recall_at_1": 0.2705,
+            "recall_at_10": 0.614,
+            "recall_at_50": 0.8525,
+            "recall_at_100": 0.922
+          }
+        },
+        {
+          "cross_encoder_weight": 0.25,
+          "validation": {
+            "recall_at_1": 0.198,
+            "recall_at_10": 0.5785,
+            "recall_at_50": 0.853,
+            "recall_at_100": 0.922
+          }
+        },
+        {
+          "cross_encoder_weight": 0.5,
+          "validation": {
+            "recall_at_1": 0.1665,
+            "recall_at_10": 0.483,
+            "recall_at_50": 0.828,
+            "recall_at_100": 0.922
+          }
+        },
+        {
+          "cross_encoder_weight": 0.75,
+          "validation": {
+            "recall_at_1": 0.14,
+            "recall_at_10": 0.409,
+            "recall_at_50": 0.752,
+            "recall_at_100": 0.922
+          }
+        },
+        {
+          "cross_encoder_weight": 1.0,
+          "validation": {
+            "recall_at_1": 0.093,
+            "recall_at_10": 0.3145,
+            "recall_at_50": 0.704,
+            "recall_at_100": 0.922
+          }
+        }
+      ],
+      "epoch": 0,
+      "train_loss": null
+    },
+    {
+      "tag": "epoch_01_step_002250",
+      "selected": {
+        "cross_encoder_weight": 0.25,
+        "validation": {
+          "recall_at_1": 0.305,
+          "recall_at_10": 0.66,
+          "recall_at_50": 0.8685,
+          "recall_at_100": 0.922
+        }
+      },
+      "grid": [
+        {
+          "cross_encoder_weight": 0,
+          "validation": {
+            "recall_at_1": 0.2705,
+            "recall_at_10": 0.614,
+            "recall_at_50": 0.8525,
+            "recall_at_100": 0.922
+          }
+        },
+        {
+          "cross_encoder_weight": 0.25,
+          "validation": {
+            "recall_at_1": 0.305,
+            "recall_at_10": 0.66,
+            "recall_at_50": 0.8685,
+            "recall_at_100": 0.922
+          }
+        },
+        {
+          "cross_encoder_weight": 0.5,
+          "validation": {
+            "recall_at_1": 0.3135,
+            "recall_at_10": 0.6585,
+            "recall_at_50": 0.88,
+            "recall_at_100": 0.922
+          }
+        },
+        {
+          "cross_encoder_weight": 0.75,
+          "validation": {
+            "recall_at_1": 0.3165,
+            "recall_at_10": 0.6575,
+            "recall_at_50": 0.8695,
+            "recall_at_100": 0.922
+          }
+        },
+        {
+          "cross_encoder_weight": 1.0,
+          "validation": {
+            "recall_at_1": 0.2875,
+            "recall_at_10": 0.628,
+            "recall_at_50": 0.8645,
+            "recall_at_100": 0.922
+          }
+        }
+      ],
+      "epoch": 1,
+      "global_step": 2250,
+      "train_loss": 1.509990965190861,
+      "completed_training_queries": 18000,
+      "partial_epoch": false
+    },
+    {
+      "tag": "epoch_02_step_004500",
+      "selected": {
+        "cross_encoder_weight": 0.5,
+        "validation": {
+          "recall_at_1": 0.3255,
+          "recall_at_10": 0.666,
+          "recall_at_50": 0.8825,
+          "recall_at_100": 0.922
+        }
+      },
+      "grid": [
+        {
+          "cross_encoder_weight": 0,
+          "validation": {
+            "recall_at_1": 0.2705,
+            "recall_at_10": 0.614,
+            "recall_at_50": 0.8525,
+            "recall_at_100": 0.922
+          }
+        },
+        {
+          "cross_encoder_weight": 0.25,
+          "validation": {
+            "recall_at_1": 0.3105,
+            "recall_at_10": 0.6605,
+            "recall_at_50": 0.8665,
+            "recall_at_100": 0.922
+          }
+        },
+        {
+          "cross_encoder_weight": 0.5,
+          "validation": {
+            "recall_at_1": 0.3255,
+            "recall_at_10": 0.666,
+            "recall_at_50": 0.8825,
+            "recall_at_100": 0.922
+          }
+        },
+        {
+          "cross_encoder_weight": 0.75,
+          "validation": {
+            "recall_at_1": 0.3395,
+            "recall_at_10": 0.665,
+            "recall_at_50": 0.8755,
+            "recall_at_100": 0.922
+          }
+        },
+        {
+          "cross_encoder_weight": 1.0,
+          "validation": {
+            "recall_at_1": 0.314,
+            "recall_at_10": 0.634,
+            "recall_at_50": 0.87,
+            "recall_at_100": 0.922
+          }
+        }
+      ],
+      "epoch": 2,
+      "global_step": 4500,
+      "train_loss": 1.280491418791314,
+      "completed_training_queries": 18000,
+      "partial_epoch": false
+    },
+    {
+      "tag": "epoch_03_step_006750",
+      "selected": {
+        "cross_encoder_weight": 0.5,
+        "validation": {
+          "recall_at_1": 0.323,
+          "recall_at_10": 0.6685,
+          "recall_at_50": 0.8775,
+          "recall_at_100": 0.922
+        }
+      },
+      "grid": [
+        {
+          "cross_encoder_weight": 0,
+          "validation": {
+            "recall_at_1": 0.2705,
+            "recall_at_10": 0.614,
+            "recall_at_50": 0.8525,
+            "recall_at_100": 0.922
+          }
+        },
+        {
+          "cross_encoder_weight": 0.25,
+          "validation": {
+            "recall_at_1": 0.308,
+            "recall_at_10": 0.661,
+            "recall_at_50": 0.8665,
+            "recall_at_100": 0.922
+          }
+        },
+        {
+          "cross_encoder_weight": 0.5,
+          "validation": {
+            "recall_at_1": 0.323,
+            "recall_at_10": 0.6685,
+            "recall_at_50": 0.8775,
+            "recall_at_100": 0.922
+          }
+        },
+        {
+          "cross_encoder_weight": 0.75,
+          "validation": {
+            "recall_at_1": 0.333,
+            "recall_at_10": 0.6655,
+            "recall_at_50": 0.876,
+            "recall_at_100": 0.922
+          }
+        },
+        {
+          "cross_encoder_weight": 1.0,
+          "validation": {
+            "recall_at_1": 0.3095,
+            "recall_at_10": 0.635,
+            "recall_at_50": 0.867,
+            "recall_at_100": 0.922
+          }
+        }
+      ],
+      "epoch": 3,
+      "global_step": 6750,
+      "train_loss": 1.2008185460041794,
+      "completed_training_queries": 18000,
+      "partial_epoch": false
+    },
+    {
+      "tag": "epoch_04_step_009000",
+      "selected": {
+        "cross_encoder_weight": 0.75,
+        "validation": {
+          "recall_at_1": 0.333,
+          "recall_at_10": 0.6675,
+          "recall_at_50": 0.8755,
+          "recall_at_100": 0.922
+        }
+      },
+      "grid": [
+        {
+          "cross_encoder_weight": 0,
+          "validation": {
+            "recall_at_1": 0.2705,
+            "recall_at_10": 0.614,
+            "recall_at_50": 0.8525,
+            "recall_at_100": 0.922
+          }
+        },
+        {
+          "cross_encoder_weight": 0.25,
+          "validation": {
+            "recall_at_1": 0.311,
+            "recall_at_10": 0.6585,
+            "recall_at_50": 0.867,
+            "recall_at_100": 0.922
+          }
+        },
+        {
+          "cross_encoder_weight": 0.5,
+          "validation": {
+            "recall_at_1": 0.32,
+            "recall_at_10": 0.6665,
+            "recall_at_50": 0.879,
+            "recall_at_100": 0.922
+          }
+        },
+        {
+          "cross_encoder_weight": 0.75,
+          "validation": {
+            "recall_at_1": 0.333,
+            "recall_at_10": 0.6675,
+            "recall_at_50": 0.8755,
+            "recall_at_100": 0.922
+          }
+        },
+        {
+          "cross_encoder_weight": 1.0,
+          "validation": {
+            "recall_at_1": 0.306,
+            "recall_at_10": 0.6375,
+            "recall_at_50": 0.865,
+            "recall_at_100": 0.922
+          }
+        }
+      ],
+      "epoch": 4,
+      "global_step": 9000,
+      "train_loss": 1.1377712076554696,
+      "completed_training_queries": 18000,
+      "partial_epoch": false
+    }
+  ],
+  "external_llm_api_calls": 0,
+  "seconds_this_invocation": 6315.1,
+  "packages": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.3",
+    "numpy": "2.2.6",
+    "scipy": "1.15.2"
+  }
+}

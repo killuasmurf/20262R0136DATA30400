@@ -1,0 +1,3081 @@
+{
+  "method": "category_assisted_hybrid_rerank",
+  "validation": {
+    "recall_at_10": 0.6945
+  },
+  "baseline_stage4_validation": 0.6685,
+  "baseline_stage4_public_kaggle": 0.68697,
+  "selected_proposal": {
+    "category_tag": "epoch_02_step_003000",
+    "new_dense_weight": 0.5,
+    "depth": 100,
+    "cross_encoder_weight": 0.25,
+    "weights": [
+      0.1,
+      0.1,
+      0.3,
+      0.5
+    ],
+    "rrf_constant": 10,
+    "validation": {
+      "recall_at_10": 0.6945,
+      "candidate_coverage": 0.9465
+    },
+    "mean_pool_size": 100.0,
+    "mean_pairs_not_in_stage4_cache": 27.41
+  },
+  "selected_test_scoring_complete": true,
+  "complete": true,
+  "category_history": [
+    {
+      "tag": "epoch_01_step_001500",
+      "epoch": 1,
+      "partial_epoch": false,
+      "trained_queries": 18000,
+      "rank_loss": 0.51249173241357,
+      "category_loss": 2.6781698879996934,
+      "encoder_directory": "/home/ec2-user/SageMaker/data304_final/checkpoints/stage5_category/epoch_01_step_001500/encoder",
+      "similarity": "cosine",
+      "validation": {
+        "recall_at_1": 0.3165,
+        "recall_at_10": 0.632,
+        "recall_at_50": 0.861,
+        "recall_at_100": 0.9305
+      },
+      "alternatives": {
+        "cosine": {
+          "recall_at_1": 0.3165,
+          "recall_at_10": 0.632,
+          "recall_at_50": 0.861,
+          "recall_at_100": 0.9305
+        },
+        "dot": {
+          "recall_at_1": 0.294,
+          "recall_at_10": 0.6295,
+          "recall_at_50": 0.859,
+          "recall_at_100": 0.931
+        }
+      },
+      "category_query_accuracy_top1": 0.6920000314712524,
+      "category_query_accuracy_top5": 0.9095000624656677,
+      "embedding_directory": "/home/ec2-user/SageMaker/data304_final/outputs/stage5_category/category_evaluation/epoch_01_step_001500"
+    },
+    {
+      "tag": "epoch_02_step_003000",
+      "epoch": 2,
+      "partial_epoch": false,
+      "trained_queries": 18000,
+      "rank_loss": 0.4151929080237945,
+      "category_loss": 0.7928780765334765,
+      "encoder_directory": "/home/ec2-user/SageMaker/data304_final/checkpoints/stage5_category/epoch_02_step_003000/encoder",
+      "similarity": "cosine",
+      "validation": {
+        "recall_at_1": 0.3215,
+        "recall_at_10": 0.6505,
+        "recall_at_50": 0.873,
+        "recall_at_100": 0.935
+      },
+      "alternatives": {
+        "cosine": {
+          "recall_at_1": 0.3215,
+          "recall_at_10": 0.6505,
+          "recall_at_50": 0.873,
+          "recall_at_100": 0.935
+        },
+        "dot": {
+          "recall_at_1": 0.287,
+          "recall_at_10": 0.635,
+          "recall_at_50": 0.8705,
+          "recall_at_100": 0.9335
+        }
+      },
+      "category_query_accuracy_top1": 0.7260000109672546,
+      "category_query_accuracy_top5": 0.9295000433921814,
+      "embedding_directory": "/home/ec2-user/SageMaker/data304_final/outputs/stage5_category/category_evaluation/epoch_02_step_003000"
+    },
+    {
+      "tag": "epoch_03_step_004500",
+      "epoch": 3,
+      "partial_epoch": false,
+      "trained_queries": 18000,
+      "rank_loss": 0.3450728691741824,
+      "category_loss": 0.5658112806727489,
+      "encoder_directory": "/home/ec2-user/SageMaker/data304_final/checkpoints/stage5_category/epoch_03_step_004500/encoder",
+      "similarity": "cosine",
+      "validation": {
+        "recall_at_1": 0.3265,
+        "recall_at_10": 0.6545,
+        "recall_at_50": 0.8645,
+        "recall_at_100": 0.936
+      },
+      "alternatives": {
+        "cosine": {
+          "recall_at_1": 0.3265,
+          "recall_at_10": 0.6545,
+          "recall_at_50": 0.8645,
+          "recall_at_100": 0.936
+        },
+        "dot": {
+          "recall_at_1": 0.2975,
+          "recall_at_10": 0.6375,
+          "recall_at_50": 0.8705,
+          "recall_at_100": 0.9325
+        }
+      },
+      "category_query_accuracy_top1": 0.7295000553131104,
+      "category_query_accuracy_top5": 0.9300000667572021,
+      "embedding_directory": "/home/ec2-user/SageMaker/data304_final/outputs/stage5_category/category_evaluation/epoch_03_step_004500"
+    }
+  ],
+  "config": {
+    "seed": 42,
+    "epochs": 3,
+    "batch_size": 12,
+    "learning_rate": 1e-05,
+    "category_head_learning_rate": 0.0003,
+    "category_weight": 0.1,
+    "category_weight_ramp_steps": 100,
+    "category_count": 500,
+    "category_objective": "mean query and positive-document category cross-entropy",
+    "category_head": "shared LayerNorm + Linear; no category filtering",
+    "ranking_objective": "in-batch contrastive CE / temperature .05 with two updated hard negatives",
+    "initialization": "Stage 3 best encoder; Stage 4 best cross-encoder stays frozen",
+    "doc_length": 384,
+    "query_length": 512,
+    "split_sha256": "90e95ed248bd759f3228d9d91b4f040e434445c03cb2d03dd3d0fb5e5fb28dfd",
+    "source_sha256": "120b019ce48b20b8cda7c4cf516215a7c901c3443a1c30923e87d26a8816b8b2",
+    "inputs_sha256": {
+      "bm25/val": "8d84e68dded0e0a8a49bb6dcbb8f839e07eb599804fa00024bb1d39cf1800f80",
+      "bm25/test": "22862e081cb3bb5b0c3681f5d72db9b8d2900bcb5af69effdab109cd3ed068dd",
+      "dense_pretrained/val": "d0270863c986815f0d9f76d9de1f79be5a36ee5bd8eaeacb92ad2da41518566e",
+      "dense_pretrained/test": "c3c8aeca689cc6c8cb06b7bcb50cef00c93a86ef8ec2635c1ddbe030eb9a82c2",
+      "finetuned_ltr/val": "5a76f63695cf31fcce655ac19a99382ca43bb4862badccd653b89da6b70f6f9f",
+      "finetuned_ltr/test": "2e0db02e14c6d7563100e4226171b99c0778727f9252821ea5986161b6d37ea0",
+      "checkpoints/stage4_rerank/best/model.safetensors": "c2210d8df814ac69a0dadaad8d145d61800cc432c08dac43277b970d52aa3700",
+      "checkpoints/finetuned_ltr/best/model.safetensors": "f069d63d8b0141a73debe159b52feee43df8d2069a8f941c5cb7f394f42d30fc",
+      "catalog.json": "8862de3da0ad211eae04beff4dfeecabbc4ba68a346e014b63670bb9362f440d",
+      "train_gold.json": "8802f520f524f430ab796fc15ab14bb6acc6f6d0c414573faf5258798df4c80c",
+      "test_queries.json": "3f175c4a9517df20b15547b04f5ac556ccee56c51862d0ebc0705477429d87a8",
+      "category_taxonomy.txt": "aeb6d7ed977ca6dc7525460e7ba9a5187d1c74f2b6ad0e201bfcbf5cc9db872f"
+    },
+    "rerank_query_budget": 300,
+    "rerank_document_budget": 209,
+    "old_cross_encoder_selection": {
+      "tag": "epoch_03_step_006750",
+      "selected": {
+        "cross_encoder_weight": 0.5,
+        "validation": {
+          "recall_at_1": 0.323,
+          "recall_at_10": 0.6685,
+          "recall_at_50": 0.8775,
+          "recall_at_100": 0.922
+        }
+      },
+      "grid": [
+        {
+          "cross_encoder_weight": 0,
+          "validation": {
+            "recall_at_1": 0.2705,
+            "recall_at_10": 0.614,
+            "recall_at_50": 0.8525,
+            "recall_at_100": 0.922
+          }
+        },
+        {
+          "cross_encoder_weight": 0.25,
+          "validation": {
+            "recall_at_1": 0.308,
+            "recall_at_10": 0.661,
+            "recall_at_50": 0.8665,
+            "recall_at_100": 0.922
+          }
+        },
+        {
+          "cross_encoder_weight": 0.5,
+          "validation": {
+            "recall_at_1": 0.323,
+            "recall_at_10": 0.6685,
+            "recall_at_50": 0.8775,
+            "recall_at_100": 0.922
+          }
+        },
+        {
+          "cross_encoder_weight": 0.75,
+          "validation": {
+            "recall_at_1": 0.333,
+            "recall_at_10": 0.6655,
+            "recall_at_50": 0.876,
+            "recall_at_100": 0.922
+          }
+        },
+        {
+          "cross_encoder_weight": 1.0,
+          "validation": {
+            "recall_at_1": 0.3095,
+            "recall_at_10": 0.635,
+            "recall_at_50": 0.867,
+            "recall_at_100": 0.922
+          }
+        }
+      ],
+      "epoch": 3,
+      "global_step": 6750,
+      "train_loss": 1.2008185460041794,
+      "completed_training_queries": 18000,
+      "partial_epoch": false
+    },
+    "category_effect_isolated": false,
+    "external_llm_api_calls": 0
+  },
+  "comparisons": [
+    {
+      "category_tag": null,
+      "new_dense_weight": 0.0,
+      "depth": 100,
+      "cross_encoder_weight": 0,
+      "weights": [
+        0.2,
+        0.2,
+        0.6
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.614,
+        "candidate_coverage": 0.922
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 0.0565
+    },
+    {
+      "category_tag": null,
+      "new_dense_weight": 0.0,
+      "depth": 100,
+      "cross_encoder_weight": 0.25,
+      "weights": [
+        0.2,
+        0.2,
+        0.6
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.661,
+        "candidate_coverage": 0.922
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 0.0565
+    },
+    {
+      "category_tag": null,
+      "new_dense_weight": 0.0,
+      "depth": 100,
+      "cross_encoder_weight": 0.5,
+      "weights": [
+        0.2,
+        0.2,
+        0.6
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6685,
+        "candidate_coverage": 0.922
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 0.0565
+    },
+    {
+      "category_tag": null,
+      "new_dense_weight": 0.0,
+      "depth": 100,
+      "cross_encoder_weight": 0.75,
+      "weights": [
+        0.2,
+        0.2,
+        0.6
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6655,
+        "candidate_coverage": 0.922
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 0.0565
+    },
+    {
+      "category_tag": null,
+      "new_dense_weight": 0.0,
+      "depth": 100,
+      "cross_encoder_weight": 1.0,
+      "weights": [
+        0.2,
+        0.2,
+        0.6
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.635,
+        "candidate_coverage": 0.922
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 0.0565
+    },
+    {
+      "category_tag": null,
+      "new_dense_weight": 0.0,
+      "depth": 200,
+      "cross_encoder_weight": 0,
+      "weights": [
+        0.2,
+        0.2,
+        0.6
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.614,
+        "candidate_coverage": 0.9535
+      },
+      "mean_pool_size": 195.613,
+      "mean_pairs_not_in_stage4_cache": 95.613
+    },
+    {
+      "category_tag": null,
+      "new_dense_weight": 0.0,
+      "depth": 200,
+      "cross_encoder_weight": 0.25,
+      "weights": [
+        0.2,
+        0.2,
+        0.6
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.665,
+        "candidate_coverage": 0.9535
+      },
+      "mean_pool_size": 195.613,
+      "mean_pairs_not_in_stage4_cache": 95.613
+    },
+    {
+      "category_tag": null,
+      "new_dense_weight": 0.0,
+      "depth": 200,
+      "cross_encoder_weight": 0.5,
+      "weights": [
+        0.2,
+        0.2,
+        0.6
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6715,
+        "candidate_coverage": 0.9535
+      },
+      "mean_pool_size": 195.613,
+      "mean_pairs_not_in_stage4_cache": 95.613
+    },
+    {
+      "category_tag": null,
+      "new_dense_weight": 0.0,
+      "depth": 200,
+      "cross_encoder_weight": 0.75,
+      "weights": [
+        0.2,
+        0.2,
+        0.6
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6675,
+        "candidate_coverage": 0.9535
+      },
+      "mean_pool_size": 195.613,
+      "mean_pairs_not_in_stage4_cache": 95.613
+    },
+    {
+      "category_tag": null,
+      "new_dense_weight": 0.0,
+      "depth": 200,
+      "cross_encoder_weight": 1.0,
+      "weights": [
+        0.2,
+        0.2,
+        0.6
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.619,
+        "candidate_coverage": 0.9535
+      },
+      "mean_pool_size": 195.613,
+      "mean_pairs_not_in_stage4_cache": 95.613
+    },
+    {
+      "category_tag": null,
+      "new_dense_weight": 0.0,
+      "depth": "all",
+      "cross_encoder_weight": 0,
+      "weights": [
+        0.2,
+        0.2,
+        0.6
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.614,
+        "candidate_coverage": 0.958
+      },
+      "mean_pool_size": 224.1625,
+      "mean_pairs_not_in_stage4_cache": 124.1625
+    },
+    {
+      "category_tag": null,
+      "new_dense_weight": 0.0,
+      "depth": "all",
+      "cross_encoder_weight": 0.25,
+      "weights": [
+        0.2,
+        0.2,
+        0.6
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.663,
+        "candidate_coverage": 0.958
+      },
+      "mean_pool_size": 224.1625,
+      "mean_pairs_not_in_stage4_cache": 124.1625
+    },
+    {
+      "category_tag": null,
+      "new_dense_weight": 0.0,
+      "depth": "all",
+      "cross_encoder_weight": 0.5,
+      "weights": [
+        0.2,
+        0.2,
+        0.6
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6705,
+        "candidate_coverage": 0.958
+      },
+      "mean_pool_size": 224.1625,
+      "mean_pairs_not_in_stage4_cache": 124.1625
+    },
+    {
+      "category_tag": null,
+      "new_dense_weight": 0.0,
+      "depth": "all",
+      "cross_encoder_weight": 0.75,
+      "weights": [
+        0.2,
+        0.2,
+        0.6
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.666,
+        "candidate_coverage": 0.958
+      },
+      "mean_pool_size": 224.1625,
+      "mean_pairs_not_in_stage4_cache": 124.1625
+    },
+    {
+      "category_tag": null,
+      "new_dense_weight": 0.0,
+      "depth": "all",
+      "cross_encoder_weight": 1.0,
+      "weights": [
+        0.2,
+        0.2,
+        0.6
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.616,
+        "candidate_coverage": 0.958
+      },
+      "mean_pool_size": 224.1625,
+      "mean_pairs_not_in_stage4_cache": 124.1625
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.25,
+      "depth": 100,
+      "cross_encoder_weight": 0,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.66,
+        "candidate_coverage": 0.94
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 11.4985
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.25,
+      "depth": 100,
+      "cross_encoder_weight": 0.25,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.685,
+        "candidate_coverage": 0.94
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 11.4985
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.25,
+      "depth": 100,
+      "cross_encoder_weight": 0.5,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6835,
+        "candidate_coverage": 0.94
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 11.4985
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.25,
+      "depth": 100,
+      "cross_encoder_weight": 0.75,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.67,
+        "candidate_coverage": 0.94
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 11.4985
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.25,
+      "depth": 100,
+      "cross_encoder_weight": 1.0,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6235,
+        "candidate_coverage": 0.94
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 11.4985
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.25,
+      "depth": 200,
+      "cross_encoder_weight": 0,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.66,
+        "candidate_coverage": 0.9675
+      },
+      "mean_pool_size": 197.7295,
+      "mean_pairs_not_in_stage4_cache": 97.7295
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.25,
+      "depth": 200,
+      "cross_encoder_weight": 0.25,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.683,
+        "candidate_coverage": 0.9675
+      },
+      "mean_pool_size": 197.7295,
+      "mean_pairs_not_in_stage4_cache": 97.7295
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.25,
+      "depth": 200,
+      "cross_encoder_weight": 0.5,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6825,
+        "candidate_coverage": 0.9675
+      },
+      "mean_pool_size": 197.7295,
+      "mean_pairs_not_in_stage4_cache": 97.7295
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.25,
+      "depth": 200,
+      "cross_encoder_weight": 0.75,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.666,
+        "candidate_coverage": 0.9675
+      },
+      "mean_pool_size": 197.7295,
+      "mean_pairs_not_in_stage4_cache": 97.7295
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.25,
+      "depth": 200,
+      "cross_encoder_weight": 1.0,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6035,
+        "candidate_coverage": 0.9675
+      },
+      "mean_pool_size": 197.7295,
+      "mean_pairs_not_in_stage4_cache": 97.7295
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.25,
+      "depth": "all",
+      "cross_encoder_weight": 0,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.66,
+        "candidate_coverage": 0.974
+      },
+      "mean_pool_size": 250.6345,
+      "mean_pairs_not_in_stage4_cache": 150.6345
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.25,
+      "depth": "all",
+      "cross_encoder_weight": 0.25,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.683,
+        "candidate_coverage": 0.974
+      },
+      "mean_pool_size": 250.6345,
+      "mean_pairs_not_in_stage4_cache": 150.6345
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.25,
+      "depth": "all",
+      "cross_encoder_weight": 0.5,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6835,
+        "candidate_coverage": 0.974
+      },
+      "mean_pool_size": 250.6345,
+      "mean_pairs_not_in_stage4_cache": 150.6345
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.25,
+      "depth": "all",
+      "cross_encoder_weight": 0.75,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.663,
+        "candidate_coverage": 0.974
+      },
+      "mean_pool_size": 250.6345,
+      "mean_pairs_not_in_stage4_cache": 150.6345
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.25,
+      "depth": "all",
+      "cross_encoder_weight": 1.0,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.598,
+        "candidate_coverage": 0.974
+      },
+      "mean_pool_size": 250.6345,
+      "mean_pairs_not_in_stage4_cache": 150.6345
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.5,
+      "depth": 100,
+      "cross_encoder_weight": 0,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6685,
+        "candidate_coverage": 0.941
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 26.706
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.5,
+      "depth": 100,
+      "cross_encoder_weight": 0.25,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6875,
+        "candidate_coverage": 0.941
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 26.706
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.5,
+      "depth": 100,
+      "cross_encoder_weight": 0.5,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.682,
+        "candidate_coverage": 0.941
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 26.706
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.5,
+      "depth": 100,
+      "cross_encoder_weight": 0.75,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.663,
+        "candidate_coverage": 0.941
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 26.706
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.5,
+      "depth": 100,
+      "cross_encoder_weight": 1.0,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.614,
+        "candidate_coverage": 0.941
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 26.706
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.5,
+      "depth": 200,
+      "cross_encoder_weight": 0,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6685,
+        "candidate_coverage": 0.968
+      },
+      "mean_pool_size": 197.7295,
+      "mean_pairs_not_in_stage4_cache": 97.7295
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.5,
+      "depth": 200,
+      "cross_encoder_weight": 0.25,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6845,
+        "candidate_coverage": 0.968
+      },
+      "mean_pool_size": 197.7295,
+      "mean_pairs_not_in_stage4_cache": 97.7295
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.5,
+      "depth": 200,
+      "cross_encoder_weight": 0.5,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6765,
+        "candidate_coverage": 0.968
+      },
+      "mean_pool_size": 197.7295,
+      "mean_pairs_not_in_stage4_cache": 97.7295
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.5,
+      "depth": 200,
+      "cross_encoder_weight": 0.75,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.66,
+        "candidate_coverage": 0.968
+      },
+      "mean_pool_size": 197.7295,
+      "mean_pairs_not_in_stage4_cache": 97.7295
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.5,
+      "depth": 200,
+      "cross_encoder_weight": 1.0,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.602,
+        "candidate_coverage": 0.968
+      },
+      "mean_pool_size": 197.7295,
+      "mean_pairs_not_in_stage4_cache": 97.7295
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.5,
+      "depth": "all",
+      "cross_encoder_weight": 0,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6685,
+        "candidate_coverage": 0.974
+      },
+      "mean_pool_size": 250.6345,
+      "mean_pairs_not_in_stage4_cache": 150.6345
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.5,
+      "depth": "all",
+      "cross_encoder_weight": 0.25,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.684,
+        "candidate_coverage": 0.974
+      },
+      "mean_pool_size": 250.6345,
+      "mean_pairs_not_in_stage4_cache": 150.6345
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.5,
+      "depth": "all",
+      "cross_encoder_weight": 0.5,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.674,
+        "candidate_coverage": 0.974
+      },
+      "mean_pool_size": 250.6345,
+      "mean_pairs_not_in_stage4_cache": 150.6345
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.5,
+      "depth": "all",
+      "cross_encoder_weight": 0.75,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6585,
+        "candidate_coverage": 0.974
+      },
+      "mean_pool_size": 250.6345,
+      "mean_pairs_not_in_stage4_cache": 150.6345
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.5,
+      "depth": "all",
+      "cross_encoder_weight": 1.0,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.5985,
+        "candidate_coverage": 0.974
+      },
+      "mean_pool_size": 250.6345,
+      "mean_pairs_not_in_stage4_cache": 150.6345
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.75,
+      "depth": 100,
+      "cross_encoder_weight": 0,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6495,
+        "candidate_coverage": 0.937
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 38.634
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.75,
+      "depth": 100,
+      "cross_encoder_weight": 0.25,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6765,
+        "candidate_coverage": 0.937
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 38.634
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.75,
+      "depth": 100,
+      "cross_encoder_weight": 0.5,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.672,
+        "candidate_coverage": 0.937
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 38.634
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.75,
+      "depth": 100,
+      "cross_encoder_weight": 0.75,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.654,
+        "candidate_coverage": 0.937
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 38.634
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.75,
+      "depth": 100,
+      "cross_encoder_weight": 1.0,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.611,
+        "candidate_coverage": 0.937
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 38.634
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.75,
+      "depth": 200,
+      "cross_encoder_weight": 0,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6495,
+        "candidate_coverage": 0.968
+      },
+      "mean_pool_size": 197.7295,
+      "mean_pairs_not_in_stage4_cache": 97.7295
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.75,
+      "depth": 200,
+      "cross_encoder_weight": 0.25,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6755,
+        "candidate_coverage": 0.968
+      },
+      "mean_pool_size": 197.7295,
+      "mean_pairs_not_in_stage4_cache": 97.7295
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.75,
+      "depth": 200,
+      "cross_encoder_weight": 0.5,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.671,
+        "candidate_coverage": 0.968
+      },
+      "mean_pool_size": 197.7295,
+      "mean_pairs_not_in_stage4_cache": 97.7295
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.75,
+      "depth": 200,
+      "cross_encoder_weight": 0.75,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6515,
+        "candidate_coverage": 0.968
+      },
+      "mean_pool_size": 197.7295,
+      "mean_pairs_not_in_stage4_cache": 97.7295
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.75,
+      "depth": 200,
+      "cross_encoder_weight": 1.0,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.602,
+        "candidate_coverage": 0.968
+      },
+      "mean_pool_size": 197.7295,
+      "mean_pairs_not_in_stage4_cache": 97.7295
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.75,
+      "depth": "all",
+      "cross_encoder_weight": 0,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6495,
+        "candidate_coverage": 0.974
+      },
+      "mean_pool_size": 250.6345,
+      "mean_pairs_not_in_stage4_cache": 150.6345
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.75,
+      "depth": "all",
+      "cross_encoder_weight": 0.25,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6725,
+        "candidate_coverage": 0.974
+      },
+      "mean_pool_size": 250.6345,
+      "mean_pairs_not_in_stage4_cache": 150.6345
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.75,
+      "depth": "all",
+      "cross_encoder_weight": 0.5,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6685,
+        "candidate_coverage": 0.974
+      },
+      "mean_pool_size": 250.6345,
+      "mean_pairs_not_in_stage4_cache": 150.6345
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.75,
+      "depth": "all",
+      "cross_encoder_weight": 0.75,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.651,
+        "candidate_coverage": 0.974
+      },
+      "mean_pool_size": 250.6345,
+      "mean_pairs_not_in_stage4_cache": 150.6345
+    },
+    {
+      "category_tag": "epoch_01_step_001500",
+      "new_dense_weight": 0.75,
+      "depth": "all",
+      "cross_encoder_weight": 1.0,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.5985,
+        "candidate_coverage": 0.974
+      },
+      "mean_pool_size": 250.6345,
+      "mean_pairs_not_in_stage4_cache": 150.6345
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.25,
+      "depth": 100,
+      "cross_encoder_weight": 0,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6605,
+        "candidate_coverage": 0.9415
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 11.629
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.25,
+      "depth": 100,
+      "cross_encoder_weight": 0.25,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6855,
+        "candidate_coverage": 0.9415
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 11.629
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.25,
+      "depth": 100,
+      "cross_encoder_weight": 0.5,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6875,
+        "candidate_coverage": 0.9415
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 11.629
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.25,
+      "depth": 100,
+      "cross_encoder_weight": 0.75,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.675,
+        "candidate_coverage": 0.9415
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 11.629
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.25,
+      "depth": 100,
+      "cross_encoder_weight": 1.0,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6245,
+        "candidate_coverage": 0.9415
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 11.629
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.25,
+      "depth": 200,
+      "cross_encoder_weight": 0,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6605,
+        "candidate_coverage": 0.97
+      },
+      "mean_pool_size": 197.8195,
+      "mean_pairs_not_in_stage4_cache": 97.8195
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.25,
+      "depth": 200,
+      "cross_encoder_weight": 0.25,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6875,
+        "candidate_coverage": 0.97
+      },
+      "mean_pool_size": 197.8195,
+      "mean_pairs_not_in_stage4_cache": 97.8195
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.25,
+      "depth": 200,
+      "cross_encoder_weight": 0.5,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6895,
+        "candidate_coverage": 0.97
+      },
+      "mean_pool_size": 197.8195,
+      "mean_pairs_not_in_stage4_cache": 97.8195
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.25,
+      "depth": 200,
+      "cross_encoder_weight": 0.75,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.67,
+        "candidate_coverage": 0.97
+      },
+      "mean_pool_size": 197.8195,
+      "mean_pairs_not_in_stage4_cache": 97.8195
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.25,
+      "depth": 200,
+      "cross_encoder_weight": 1.0,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6015,
+        "candidate_coverage": 0.97
+      },
+      "mean_pool_size": 197.8195,
+      "mean_pairs_not_in_stage4_cache": 97.8195
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.25,
+      "depth": "all",
+      "cross_encoder_weight": 0,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6605,
+        "candidate_coverage": 0.9745
+      },
+      "mean_pool_size": 251.8065,
+      "mean_pairs_not_in_stage4_cache": 151.8065
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.25,
+      "depth": "all",
+      "cross_encoder_weight": 0.25,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.688,
+        "candidate_coverage": 0.9745
+      },
+      "mean_pool_size": 251.8065,
+      "mean_pairs_not_in_stage4_cache": 151.8065
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.25,
+      "depth": "all",
+      "cross_encoder_weight": 0.5,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.691,
+        "candidate_coverage": 0.9745
+      },
+      "mean_pool_size": 251.8065,
+      "mean_pairs_not_in_stage4_cache": 151.8065
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.25,
+      "depth": "all",
+      "cross_encoder_weight": 0.75,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6665,
+        "candidate_coverage": 0.9745
+      },
+      "mean_pool_size": 251.8065,
+      "mean_pairs_not_in_stage4_cache": 151.8065
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.25,
+      "depth": "all",
+      "cross_encoder_weight": 1.0,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.597,
+        "candidate_coverage": 0.9745
+      },
+      "mean_pool_size": 251.8065,
+      "mean_pairs_not_in_stage4_cache": 151.8065
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.5,
+      "depth": 100,
+      "cross_encoder_weight": 0,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6795,
+        "candidate_coverage": 0.9465
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 27.41
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.5,
+      "depth": 100,
+      "cross_encoder_weight": 0.25,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6945,
+        "candidate_coverage": 0.9465
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 27.41
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.5,
+      "depth": 100,
+      "cross_encoder_weight": 0.5,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6875,
+        "candidate_coverage": 0.9465
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 27.41
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.5,
+      "depth": 100,
+      "cross_encoder_weight": 0.75,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.665,
+        "candidate_coverage": 0.9465
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 27.41
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.5,
+      "depth": 100,
+      "cross_encoder_weight": 1.0,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.615,
+        "candidate_coverage": 0.9465
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 27.41
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.5,
+      "depth": 200,
+      "cross_encoder_weight": 0,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6795,
+        "candidate_coverage": 0.97
+      },
+      "mean_pool_size": 197.8195,
+      "mean_pairs_not_in_stage4_cache": 97.8195
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.5,
+      "depth": 200,
+      "cross_encoder_weight": 0.25,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.693,
+        "candidate_coverage": 0.97
+      },
+      "mean_pool_size": 197.8195,
+      "mean_pairs_not_in_stage4_cache": 97.8195
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.5,
+      "depth": 200,
+      "cross_encoder_weight": 0.5,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6845,
+        "candidate_coverage": 0.97
+      },
+      "mean_pool_size": 197.8195,
+      "mean_pairs_not_in_stage4_cache": 97.8195
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.5,
+      "depth": 200,
+      "cross_encoder_weight": 0.75,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.662,
+        "candidate_coverage": 0.97
+      },
+      "mean_pool_size": 197.8195,
+      "mean_pairs_not_in_stage4_cache": 97.8195
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.5,
+      "depth": 200,
+      "cross_encoder_weight": 1.0,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6,
+        "candidate_coverage": 0.97
+      },
+      "mean_pool_size": 197.8195,
+      "mean_pairs_not_in_stage4_cache": 97.8195
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.5,
+      "depth": "all",
+      "cross_encoder_weight": 0,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6795,
+        "candidate_coverage": 0.9745
+      },
+      "mean_pool_size": 251.8065,
+      "mean_pairs_not_in_stage4_cache": 151.8065
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.5,
+      "depth": "all",
+      "cross_encoder_weight": 0.25,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6925,
+        "candidate_coverage": 0.9745
+      },
+      "mean_pool_size": 251.8065,
+      "mean_pairs_not_in_stage4_cache": 151.8065
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.5,
+      "depth": "all",
+      "cross_encoder_weight": 0.5,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.685,
+        "candidate_coverage": 0.9745
+      },
+      "mean_pool_size": 251.8065,
+      "mean_pairs_not_in_stage4_cache": 151.8065
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.5,
+      "depth": "all",
+      "cross_encoder_weight": 0.75,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.662,
+        "candidate_coverage": 0.9745
+      },
+      "mean_pool_size": 251.8065,
+      "mean_pairs_not_in_stage4_cache": 151.8065
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.5,
+      "depth": "all",
+      "cross_encoder_weight": 1.0,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.5975,
+        "candidate_coverage": 0.9745
+      },
+      "mean_pool_size": 251.8065,
+      "mean_pairs_not_in_stage4_cache": 151.8065
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.75,
+      "depth": 100,
+      "cross_encoder_weight": 0,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6665,
+        "candidate_coverage": 0.9415
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 39.721
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.75,
+      "depth": 100,
+      "cross_encoder_weight": 0.25,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.68,
+        "candidate_coverage": 0.9415
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 39.721
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.75,
+      "depth": 100,
+      "cross_encoder_weight": 0.5,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6755,
+        "candidate_coverage": 0.9415
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 39.721
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.75,
+      "depth": 100,
+      "cross_encoder_weight": 0.75,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.658,
+        "candidate_coverage": 0.9415
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 39.721
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.75,
+      "depth": 100,
+      "cross_encoder_weight": 1.0,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6105,
+        "candidate_coverage": 0.9415
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 39.721
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.75,
+      "depth": 200,
+      "cross_encoder_weight": 0,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6665,
+        "candidate_coverage": 0.97
+      },
+      "mean_pool_size": 197.8195,
+      "mean_pairs_not_in_stage4_cache": 97.8195
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.75,
+      "depth": 200,
+      "cross_encoder_weight": 0.25,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6795,
+        "candidate_coverage": 0.97
+      },
+      "mean_pool_size": 197.8195,
+      "mean_pairs_not_in_stage4_cache": 97.8195
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.75,
+      "depth": 200,
+      "cross_encoder_weight": 0.5,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6715,
+        "candidate_coverage": 0.97
+      },
+      "mean_pool_size": 197.8195,
+      "mean_pairs_not_in_stage4_cache": 97.8195
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.75,
+      "depth": 200,
+      "cross_encoder_weight": 0.75,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.654,
+        "candidate_coverage": 0.97
+      },
+      "mean_pool_size": 197.8195,
+      "mean_pairs_not_in_stage4_cache": 97.8195
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.75,
+      "depth": 200,
+      "cross_encoder_weight": 1.0,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6,
+        "candidate_coverage": 0.97
+      },
+      "mean_pool_size": 197.8195,
+      "mean_pairs_not_in_stage4_cache": 97.8195
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.75,
+      "depth": "all",
+      "cross_encoder_weight": 0,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6665,
+        "candidate_coverage": 0.9745
+      },
+      "mean_pool_size": 251.8065,
+      "mean_pairs_not_in_stage4_cache": 151.8065
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.75,
+      "depth": "all",
+      "cross_encoder_weight": 0.25,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6755,
+        "candidate_coverage": 0.9745
+      },
+      "mean_pool_size": 251.8065,
+      "mean_pairs_not_in_stage4_cache": 151.8065
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.75,
+      "depth": "all",
+      "cross_encoder_weight": 0.5,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.67,
+        "candidate_coverage": 0.9745
+      },
+      "mean_pool_size": 251.8065,
+      "mean_pairs_not_in_stage4_cache": 151.8065
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.75,
+      "depth": "all",
+      "cross_encoder_weight": 0.75,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.652,
+        "candidate_coverage": 0.9745
+      },
+      "mean_pool_size": 251.8065,
+      "mean_pairs_not_in_stage4_cache": 151.8065
+    },
+    {
+      "category_tag": "epoch_02_step_003000",
+      "new_dense_weight": 0.75,
+      "depth": "all",
+      "cross_encoder_weight": 1.0,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.5975,
+        "candidate_coverage": 0.9745
+      },
+      "mean_pool_size": 251.8065,
+      "mean_pairs_not_in_stage4_cache": 151.8065
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.25,
+      "depth": 100,
+      "cross_encoder_weight": 0,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6615,
+        "candidate_coverage": 0.9415
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 11.7035
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.25,
+      "depth": 100,
+      "cross_encoder_weight": 0.25,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6845,
+        "candidate_coverage": 0.9415
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 11.7035
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.25,
+      "depth": 100,
+      "cross_encoder_weight": 0.5,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.686,
+        "candidate_coverage": 0.9415
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 11.7035
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.25,
+      "depth": 100,
+      "cross_encoder_weight": 0.75,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.674,
+        "candidate_coverage": 0.9415
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 11.7035
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.25,
+      "depth": 100,
+      "cross_encoder_weight": 1.0,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.624,
+        "candidate_coverage": 0.9415
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 11.7035
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.25,
+      "depth": 200,
+      "cross_encoder_weight": 0,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6615,
+        "candidate_coverage": 0.97
+      },
+      "mean_pool_size": 197.9225,
+      "mean_pairs_not_in_stage4_cache": 97.9225
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.25,
+      "depth": 200,
+      "cross_encoder_weight": 0.25,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.684,
+        "candidate_coverage": 0.97
+      },
+      "mean_pool_size": 197.9225,
+      "mean_pairs_not_in_stage4_cache": 97.9225
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.25,
+      "depth": 200,
+      "cross_encoder_weight": 0.5,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6875,
+        "candidate_coverage": 0.97
+      },
+      "mean_pool_size": 197.9225,
+      "mean_pairs_not_in_stage4_cache": 97.9225
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.25,
+      "depth": 200,
+      "cross_encoder_weight": 0.75,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6695,
+        "candidate_coverage": 0.97
+      },
+      "mean_pool_size": 197.9225,
+      "mean_pairs_not_in_stage4_cache": 97.9225
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.25,
+      "depth": 200,
+      "cross_encoder_weight": 1.0,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.603,
+        "candidate_coverage": 0.97
+      },
+      "mean_pool_size": 197.9225,
+      "mean_pairs_not_in_stage4_cache": 97.9225
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.25,
+      "depth": "all",
+      "cross_encoder_weight": 0,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6615,
+        "candidate_coverage": 0.9755
+      },
+      "mean_pool_size": 252.96,
+      "mean_pairs_not_in_stage4_cache": 152.96
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.25,
+      "depth": "all",
+      "cross_encoder_weight": 0.25,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.684,
+        "candidate_coverage": 0.9755
+      },
+      "mean_pool_size": 252.96,
+      "mean_pairs_not_in_stage4_cache": 152.96
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.25,
+      "depth": "all",
+      "cross_encoder_weight": 0.5,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6895,
+        "candidate_coverage": 0.9755
+      },
+      "mean_pool_size": 252.96,
+      "mean_pairs_not_in_stage4_cache": 152.96
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.25,
+      "depth": "all",
+      "cross_encoder_weight": 0.75,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.666,
+        "candidate_coverage": 0.9755
+      },
+      "mean_pool_size": 252.96,
+      "mean_pairs_not_in_stage4_cache": 152.96
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.25,
+      "depth": "all",
+      "cross_encoder_weight": 1.0,
+      "weights": [
+        0.15000000000000002,
+        0.15000000000000002,
+        0.44999999999999996,
+        0.25
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.598,
+        "candidate_coverage": 0.9755
+      },
+      "mean_pool_size": 252.96,
+      "mean_pairs_not_in_stage4_cache": 152.96
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.5,
+      "depth": 100,
+      "cross_encoder_weight": 0,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.68,
+        "candidate_coverage": 0.9465
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 27.7785
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.5,
+      "depth": 100,
+      "cross_encoder_weight": 0.25,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.691,
+        "candidate_coverage": 0.9465
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 27.7785
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.5,
+      "depth": 100,
+      "cross_encoder_weight": 0.5,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6845,
+        "candidate_coverage": 0.9465
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 27.7785
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.5,
+      "depth": 100,
+      "cross_encoder_weight": 0.75,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6675,
+        "candidate_coverage": 0.9465
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 27.7785
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.5,
+      "depth": 100,
+      "cross_encoder_weight": 1.0,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.615,
+        "candidate_coverage": 0.9465
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 27.7785
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.5,
+      "depth": 200,
+      "cross_encoder_weight": 0,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.68,
+        "candidate_coverage": 0.97
+      },
+      "mean_pool_size": 197.9225,
+      "mean_pairs_not_in_stage4_cache": 97.9225
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.5,
+      "depth": 200,
+      "cross_encoder_weight": 0.25,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.688,
+        "candidate_coverage": 0.97
+      },
+      "mean_pool_size": 197.9225,
+      "mean_pairs_not_in_stage4_cache": 97.9225
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.5,
+      "depth": 200,
+      "cross_encoder_weight": 0.5,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.682,
+        "candidate_coverage": 0.97
+      },
+      "mean_pool_size": 197.9225,
+      "mean_pairs_not_in_stage4_cache": 97.9225
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.5,
+      "depth": 200,
+      "cross_encoder_weight": 0.75,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.664,
+        "candidate_coverage": 0.97
+      },
+      "mean_pool_size": 197.9225,
+      "mean_pairs_not_in_stage4_cache": 97.9225
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.5,
+      "depth": 200,
+      "cross_encoder_weight": 1.0,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.601,
+        "candidate_coverage": 0.97
+      },
+      "mean_pool_size": 197.9225,
+      "mean_pairs_not_in_stage4_cache": 97.9225
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.5,
+      "depth": "all",
+      "cross_encoder_weight": 0,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.68,
+        "candidate_coverage": 0.9755
+      },
+      "mean_pool_size": 252.96,
+      "mean_pairs_not_in_stage4_cache": 152.96
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.5,
+      "depth": "all",
+      "cross_encoder_weight": 0.25,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6885,
+        "candidate_coverage": 0.9755
+      },
+      "mean_pool_size": 252.96,
+      "mean_pairs_not_in_stage4_cache": 152.96
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.5,
+      "depth": "all",
+      "cross_encoder_weight": 0.5,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.682,
+        "candidate_coverage": 0.9755
+      },
+      "mean_pool_size": 252.96,
+      "mean_pairs_not_in_stage4_cache": 152.96
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.5,
+      "depth": "all",
+      "cross_encoder_weight": 0.75,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.662,
+        "candidate_coverage": 0.9755
+      },
+      "mean_pool_size": 252.96,
+      "mean_pairs_not_in_stage4_cache": 152.96
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.5,
+      "depth": "all",
+      "cross_encoder_weight": 1.0,
+      "weights": [
+        0.1,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.5985,
+        "candidate_coverage": 0.9755
+      },
+      "mean_pool_size": 252.96,
+      "mean_pairs_not_in_stage4_cache": 152.96
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.75,
+      "depth": 100,
+      "cross_encoder_weight": 0,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6635,
+        "candidate_coverage": 0.941
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 40.4985
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.75,
+      "depth": 100,
+      "cross_encoder_weight": 0.25,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.681,
+        "candidate_coverage": 0.941
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 40.4985
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.75,
+      "depth": 100,
+      "cross_encoder_weight": 0.5,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.67,
+        "candidate_coverage": 0.941
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 40.4985
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.75,
+      "depth": 100,
+      "cross_encoder_weight": 0.75,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.657,
+        "candidate_coverage": 0.941
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 40.4985
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.75,
+      "depth": 100,
+      "cross_encoder_weight": 1.0,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.612,
+        "candidate_coverage": 0.941
+      },
+      "mean_pool_size": 100.0,
+      "mean_pairs_not_in_stage4_cache": 40.4985
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.75,
+      "depth": 200,
+      "cross_encoder_weight": 0,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6635,
+        "candidate_coverage": 0.97
+      },
+      "mean_pool_size": 197.9225,
+      "mean_pairs_not_in_stage4_cache": 97.9225
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.75,
+      "depth": 200,
+      "cross_encoder_weight": 0.25,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6765,
+        "candidate_coverage": 0.97
+      },
+      "mean_pool_size": 197.9225,
+      "mean_pairs_not_in_stage4_cache": 97.9225
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.75,
+      "depth": 200,
+      "cross_encoder_weight": 0.5,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6715,
+        "candidate_coverage": 0.97
+      },
+      "mean_pool_size": 197.9225,
+      "mean_pairs_not_in_stage4_cache": 97.9225
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.75,
+      "depth": 200,
+      "cross_encoder_weight": 0.75,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.657,
+        "candidate_coverage": 0.97
+      },
+      "mean_pool_size": 197.9225,
+      "mean_pairs_not_in_stage4_cache": 97.9225
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.75,
+      "depth": 200,
+      "cross_encoder_weight": 1.0,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.601,
+        "candidate_coverage": 0.97
+      },
+      "mean_pool_size": 197.9225,
+      "mean_pairs_not_in_stage4_cache": 97.9225
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.75,
+      "depth": "all",
+      "cross_encoder_weight": 0,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6635,
+        "candidate_coverage": 0.9755
+      },
+      "mean_pool_size": 252.96,
+      "mean_pairs_not_in_stage4_cache": 152.96
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.75,
+      "depth": "all",
+      "cross_encoder_weight": 0.25,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.677,
+        "candidate_coverage": 0.9755
+      },
+      "mean_pool_size": 252.96,
+      "mean_pairs_not_in_stage4_cache": 152.96
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.75,
+      "depth": "all",
+      "cross_encoder_weight": 0.5,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6705,
+        "candidate_coverage": 0.9755
+      },
+      "mean_pool_size": 252.96,
+      "mean_pairs_not_in_stage4_cache": 152.96
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.75,
+      "depth": "all",
+      "cross_encoder_weight": 0.75,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.6565,
+        "candidate_coverage": 0.9755
+      },
+      "mean_pool_size": 252.96,
+      "mean_pairs_not_in_stage4_cache": 152.96
+    },
+    {
+      "category_tag": "epoch_03_step_004500",
+      "new_dense_weight": 0.75,
+      "depth": "all",
+      "cross_encoder_weight": 1.0,
+      "weights": [
+        0.05,
+        0.05,
+        0.15,
+        0.75
+      ],
+      "rrf_constant": 10,
+      "validation": {
+        "recall_at_10": 0.5985,
+        "candidate_coverage": 0.9755
+      },
+      "mean_pool_size": 252.96,
+      "mean_pairs_not_in_stage4_cache": 152.96
+    }
+  ],
+  "cross_encoder_retrained": false,
+  "category_hard_filtering": false,
+  "category_effect_isolated": false,
+  "selection": "Original validation only; no automatic Kaggle selection",
+  "seconds_this_invocation": 5036.0,
+  "soft_budget_hours": 4.5,
+  "external_llm_api_calls": 0,
+  "final_csv": "/home/ec2-user/SageMaker/data304_final/outputs/stage5_category/2026952795_final.csv",
+  "packages": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.3",
+    "numpy": "2.2.6",
+    "scipy": "1.15.2"
+  }
+}

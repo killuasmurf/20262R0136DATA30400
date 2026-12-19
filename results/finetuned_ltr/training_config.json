@@ -1,0 +1,38 @@
+{
+  "method": "full_encoder_contrastive_learning_to_rank",
+  "model_id": "facebook/contriever-msmarco",
+  "revision": "abe8c1493371369031bcb1e02acb754cf4e162fa",
+  "seed": 42,
+  "epochs": 2,
+  "batch_size": 16,
+  "learning_rate": 2e-05,
+  "temperature": 0.05,
+  "weight_decay": 0.01,
+  "warmup_fraction": 0.1,
+  "gradient_clip": 1.0,
+  "precision": "bf16",
+  "doc_length": 384,
+  "query_length": 512,
+  "negative_strategy": "in-batch positives plus one hard negative per query; alternate BM25/dense top20 pools",
+  "augmentation": "deterministic per-epoch permutation of the five reviews; equal review token quotas",
+  "objective": "cross_entropy(cosine(query, candidate_products) / temperature, correct_product_index)",
+  "parameters_updated": "all pretrained encoder parameters; no external LLM API",
+  "split_sha256": "90e95ed248bd759f3228d9d91b4f040e434445c03cb2d03dd3d0fb5e5fb28dfd",
+  "pretrained_config": {
+    "model_id": "facebook/contriever-msmarco",
+    "revision": "abe8c1493371369031bcb1e02acb754cf4e162fa",
+    "doc_length": 384,
+    "query_length": 512,
+    "query_aggregation": "equal token quota per review; concatenate five with SEP; mask-aware mean pooling",
+    "document_format": "nonempty Title/Store/Features/Description fields in that order",
+    "precision": "bf16",
+    "seed": 42,
+    "input_sha256": {
+      "catalog.json": "8862de3da0ad211eae04beff4dfeecabbc4ba68a346e014b63670bb9362f440d",
+      "train_gold.json": "8802f520f524f430ab796fc15ab14bb6acc6f6d0c414573faf5258798df4c80c",
+      "test_queries.json": "3f175c4a9517df20b15547b04f5ac556ccee56c51862d0ebc0705477429d87a8"
+    },
+    "split_sha256": "90e95ed248bd759f3228d9d91b4f040e434445c03cb2d03dd3d0fb5e5fb28dfd"
+  },
+  "validation_used_for": "checkpoint and similarity selection only; never gradient updates or mining queries"
+}
